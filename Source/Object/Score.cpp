@@ -15,6 +15,7 @@
 #include "Manager.h"
 #include "Score.h"
 #include "TextureManager.h"
+#include "ShaderManager.h"
 #include <cmath>
 
 //==============================================================================
@@ -87,9 +88,8 @@ void Score::Init()
 
 	Renderer::GetDevice()->CreateBuffer(&bd, &sd, &m_vertexBuffer);
 
-	//シェーダー読み込み
-	Renderer::CreateVertexShader(&m_VertexShader, &m_VertexLayout, "shader\\unlitTextureVS.cso");
-	Renderer::CreatePixelShader(&m_PixelShader, "shader\\unlitTexturePS.cso");
+	// シェーダー読み込み
+	m_Shader = ShaderManager::Load("shader\\unlitTextureVS.cso", "shader\\unlitTexturePS.cso");
 
 	//テクスチャ読み込み
 	m_Texture = TextureManager::Load(L"asset\\texture\\00_Common\\number_atlas_512.png");
@@ -103,10 +103,6 @@ void Score::Init()
 void Score::Uninit()
 {
 	m_vertexBuffer->Release();
-
-	m_VertexLayout->Release();
-	m_VertexShader->Release();
-	m_PixelShader->Release();
 }
 
 //==============================================================================
@@ -134,12 +130,8 @@ void Score::Update()
 //==============================================================================
 void Score::Draw()
 {
-	//入力レイアウト設定
-	Renderer::GetDeviceContext()->IASetInputLayout(m_VertexLayout);
-
-	//シェーダー設定
-	Renderer::GetDeviceContext()->VSSetShader(m_VertexShader, NULL, 0);
-	Renderer::GetDeviceContext()->PSSetShader(m_PixelShader, NULL, 0);
+	// シェーダー設定
+	m_Shader->Set();
 
 	//マトリックス設定
 	Renderer::SetWorldViewProjection2D();

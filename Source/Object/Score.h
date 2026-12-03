@@ -2,6 +2,8 @@
 
 #include "GameObject.h"
 
+struct ShaderSet;
+
 // 達成率(右上)。判定の割合を足していって、% で表示する
 class Score : public GameObject
 {
@@ -20,6 +22,8 @@ private:
 
 	ID3D11ShaderResourceView* m_FrameTex = nullptr;  
 	ID3D11ShaderResourceView* m_LabelTex = nullptr;
+	const ShaderSet* m_Shader = nullptr;
+
 public:
 	void Init() override;
 	void Uninit() override;

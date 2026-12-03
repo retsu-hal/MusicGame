@@ -34,6 +34,9 @@
     <Filter Include="Object\Note">
       <UniqueIdentifier>{a62fbf69-e4a1-47c8-bf4a-74a72591c63c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Object\Effect">
+      <UniqueIdentifier>{093d0756-d338-481d-8c4c-94afe2749043}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Rhythm\Chart.cpp">
@@ -55,9 +58,6 @@
       <Filter>Core</Filter>
     </ClCompile>
     <ClCompile Include="Source\Core\ShaderManager.cpp">
-      <Filter>Core</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Core\TextureManager.cpp">
       <Filter>Core</Filter>
     </ClCompile>
     <ClCompile Include="Source\Component\Audio.cpp">
@@ -126,9 +126,6 @@
     <ClCompile Include="Source\Object\Combo.cpp">
       <Filter>Object</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Effect.cpp">
-      <Filter>Object</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Object\JudgeLine.cpp">
       <Filter>Object</Filter>
     </ClCompile>
@@ -158,6 +155,21 @@
     </ClCompile>
     <ClCompile Include="Source\Object\SongPanel.cpp">
       <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Effect\Effect.cpp">
+      <Filter>Object\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Effect\ShardEffect.cpp">
+      <Filter>Object\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Effect\TriEffect.cpp">
+      <Filter>Object\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Scene\LoadingScene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\TextureManager.cpp">
+      <Filter>Core</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -192,9 +204,6 @@
       <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Source\Core\ShaderManager.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Core\TextureManager.h">
       <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Source\Core\Vector3.h">
@@ -269,9 +278,6 @@
     <ClInclude Include="Source\Object\Combo.h">
       <Filter>Object</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Effect.h">
-      <Filter>Object</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Rhythm\Judge.h">
       <Filter>Object</Filter>
     </ClInclude>
@@ -307,6 +313,21 @@
     </ClInclude>
     <ClInclude Include="Source\Object\SongPanel.h">
       <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Effect\Effect.h">
+      <Filter>Object\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Effect\ShardEffect.h">
+      <Filter>Object\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Effect\TriEffect.h">
+      <Filter>Object\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\LoadingScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\TextureManager.h">
+      <Filter>Core</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

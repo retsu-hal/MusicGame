@@ -25,6 +25,9 @@
 #include "JudgeLine.h"
 #include "SongPanel.h"
 
+#include "ShardEffect.h"
+#include "TriEffect.h"
+
 #include "GameScene.h"
 #include "ResultScene.h"
 #include "SelectScene.h"		
@@ -50,6 +53,9 @@ void GameScene::Init()
 	camera->SetTarget(Vector3(0.0f, 805.0f, 0.0f));                     // 床と平行に、真っすぐ奥
 	camera->SetFocalLength(CAMERA_DIST);
 	camera->SetLensCenter(SCREEN_WIDTH * 0.5f, HORIZON_Y);    // 地平線が y = 90 に来る
+
+	Manager::AddGameObject<ShardEffect>();
+	Manager::AddGameObject<TriEffect>();
 
 	m_Lane = Manager::AddGameObject<Lane>();
 	m_JudgeLine = Manager::AddGameObject<JudgeLine>();

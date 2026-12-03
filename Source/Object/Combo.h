@@ -2,6 +2,8 @@
 
 #include "GameObject.h"
 
+struct ShaderSet;
+
 // コンボ数(レーンの右)。2 コンボ以上で表示する
 class Combo : public GameObject
 {
@@ -13,6 +15,7 @@ private:
 	int   m_MaxCombo = 0;
 
 	ID3D11ShaderResourceView* m_LabelTex = nullptr;
+	const ShaderSet* m_Shader = nullptr;
 public:
 	void Init() override;
 	void Uninit() override;
