@@ -1,12 +1,14 @@
 #pragma once
 #include "Scene.h"
 #include "Pause.h"
+#include "TutorialWindow.h"
 
 class NoteManager;
 class Score;
 class Combo;
 class Lane;
 class JudgeLine;
+class Polygon2D;
 
 class GameScene : public Scene
 {
@@ -17,6 +19,7 @@ private:
 	Lane* m_Lane = nullptr;
 	JudgeLine* m_JudgeLine = nullptr;
 	PauseMenu m_Pause;
+	TutorialWindow m_TutorialWindow;
 
 public:
 	void Init() override;

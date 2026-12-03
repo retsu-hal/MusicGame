@@ -44,14 +44,4 @@ public:
 
 		return forward;
 	}
-
-	Vector3 GetRight() override
-	{
-		Vector3 forward = m_Target - m_Position;
-		Vector3 up = Vector3(0.0f, 1.0f, 0.0f);
-		Vector3 right = Vector3::cross(up, forward);
-		right.normalize();
-
-		return right;
-	}
 };

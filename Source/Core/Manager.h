@@ -37,7 +37,6 @@ public:
 	static void DrawFps();			//  FPS を数えて、ON なら右上に描く
 
 	static const std::list<GameObject*>& GetAllGameObjects() { return m_GameObjects; }
-	static GameObject* FindGameObjectByID(unsigned int id);
 
 	template<typename T>
 	static T* AddGameObject()
@@ -45,7 +44,6 @@ public:
 		T* gameObject = nullptr;
 		{
 			gameObject = new T();
-			gameObject->SetName(TypeName(typeid(T).name()));	
 			gameObject->Init();
 		}
 		m_GameObjects.push_back(gameObject);
