@@ -3,6 +3,7 @@
 class Scene
 {
 public:
+	virtual ~Scene() {}
 	virtual void Init() {};
 	virtual void Uninit() {};
 	virtual void Update() {};

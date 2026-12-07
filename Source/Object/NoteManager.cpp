@@ -58,9 +58,6 @@ void NoteManager::Update()
 	if (wheel < 0)
 		m_PlayLayer = 0;
 
-	// 見た目だけ追いかける(判定は m_PlayLayer を見るから遅れない)
-	m_PlayLayerAnim += ((float)m_PlayLayer - m_PlayLayerAnim) * std::min(1.0f, dt * 20.0f);
-
 	// マウスの横の移動量で、カーソルを動かす(レーンの幅の中で止める)。左右フリック用に記録もする
 	const float move = Input::GetMouseMoveX() * Settings::mouseSensitivity; // レーン単位
 
@@ -118,7 +115,6 @@ void NoteManager::Play()
 		c = 0;
 	m_Finished = false;
 	m_PlayLayer = 0; // 下段から始める
-	m_PlayLayerAnim = 0.0f;
 	m_CursorX = LANE_COUNT * 0.5f;
 	m_MouseLog.clear();
 

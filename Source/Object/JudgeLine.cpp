@@ -72,7 +72,7 @@ void JudgeLine::Draw()
 	NoteManager *noteManager = Manager::GetGameObject<NoteManager>();
 	if (!noteManager) return;
 
-	m_play.height = UPPER_HEIGHT * noteManager->GetPlayLayerAnim(); // 今いる面(上下する)
+	m_play.height = UPPER_HEIGHT ; // 今いる面(上下する)
 
 	// ----- 共通の設定(最初に 1 回) -----
 	Renderer::ClearDepth(); // 前のまま

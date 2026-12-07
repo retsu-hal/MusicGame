@@ -13,7 +13,7 @@
 #include <cmath>
 #include <algorithm>
 
-// キーの文字の画像と幅(高さはどれも 41)
+// キーの文字の画像と幅
 static const WCHAR* KEY_FILE[LANE_COUNT] = {
 	L"asset\\texture\\02_Play\\text\\lane_key\\key_a.png",
 	L"asset\\texture\\02_Play\\text\\lane_key\\key_s.png",
@@ -75,8 +75,11 @@ void Lane::Init()
 	m_LaneTex = TextureManager::Load(L"asset\\texture\\02_Play\\lane.png");
 
 	for (int i = 0; i < LANE_COUNT; i++)
+	{
 		m_KeyTex[i] = TextureManager::Load(KEY_FILE[i]);
+	}
 
+	//上段の高さを設定
 	m_upperrow.height = UPPER_HEIGHT;
 }
 
@@ -111,9 +114,8 @@ void Lane::Draw()
 	const Chart &chart = noteManager->GetChart();
 	const float now = (float)Conductor::GetSongTime();
 	const float speed = Settings::noteSpeed;
-	const float anim = noteManager->GetPlayLayerAnim(); // 0 = 下段、1 = 上段
 
-	m_bottomrow.height = UPPER_HEIGHT * anim; // 今いる面(上下する)
+	m_bottomrow.height = UPPER_HEIGHT ; // 今いる面(上下する)
 
 	// ----- 共通の設定(最初に 1 回) -----
 	Renderer::ClearDepth(); // 背景(2D)が書いた深度を消す(前のまま)

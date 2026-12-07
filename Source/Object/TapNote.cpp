@@ -111,6 +111,7 @@ void TapNote::Draw()
 {
 	const float now = (float)Conductor::GetSongTime();
 	const float speed = Settings::noteSpeed;
+	const int layer = m_Manager->GetPlayLayer(); // 今いる段のノーツだけ叩ける
 
 	// ----- 全ノーツ共通の設定(最初に 1 回) -----
 	// カメラ(3D のビュー・射影)
@@ -129,9 +130,6 @@ void TapNote::Draw()
 	Renderer::GetDeviceContext()->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
 
 	Renderer::SetDepthEnable(false); // 前後は描く順番で決める
-
-	// テクスチャ設定
-	const float anim = m_Manager->GetPlayLayerAnim();
 
 	// ----- ノーツ 1 個ずつ -----
 	for (const TapData &n : m_Notes)
@@ -163,7 +161,7 @@ void TapNote::Draw()
 		Renderer::GetDeviceContext()->PSSetShaderResources(0, 1, &m_TapTexture[n.layer]);
 
 		// いない段のノーツは薄く(いる段 1.0、いない段 0.35)
-		float here = (n.layer == 1) ? anim : 1.0f - anim;
+		float here = (n.layer == 1) ? layer : 0.35f;
 		float alpha = fade * (0.35f + 0.65f * here);
 
 		// マテリアル設定(段ごとの色)

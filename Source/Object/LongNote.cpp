@@ -202,7 +202,7 @@ void LongNote::Draw()
 		// マテリアル設定(段ごとの色。始点と終点は同じ色)
 		MATERIAL material{};
 		material.Diffuse = (n.layer == 1) ? XMFLOAT4(0.78f, 0.59f, 1.0f, 1.0f)	// 上段:紫 (200, 150, 255)
-										  : XMFLOAT4(0.43f, 0.88f, 1.0f, 1.0f); // 下段:水色 (110, 225, 255)
+																	: XMFLOAT4(0.43f, 0.88f, 1.0f, 1.0f); // 下段:水色 (110, 225, 255)
 		material.TextureEnable = true;
 		Renderer::SetMaterial(material);
 
@@ -211,7 +211,7 @@ void LongNote::Draw()
 			if (z > Z_FAR || z < -60.0f)
 				continue;
 
-			XMMATRIX WorldMatrix, ScaleMatrix, RotMatrix, TransMatrix;
+			XMMATRIX WorldMatrix, RotMatrix, TransMatrix;
 			// マトリックス設定
 			TransMatrix = XMMatrixTranslation((n.lane + 0.5f - LANE_COUNT * 0.5f) * m_Layout.laneWidth, (n.layer == 1) ? UPPER_HEIGHT : 0.0f, z);
 			RotMatrix = XMMatrixRotationRollPitchYaw(XM_PIDIV2, 0.0f, 0.0f);

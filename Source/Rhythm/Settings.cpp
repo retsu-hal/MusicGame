@@ -24,7 +24,6 @@ void Settings::Load()
 	visualOffsetMs = j.value("visualOffsetMs", visualOffsetMs);
 	layerGuide = j.value("layerGuide", layerGuide);
 	fastSlow = j.value("fastSlow", fastSlow);
-	showFps = j.value("showFps", showFps);
 	mouseSensitivity = std::clamp(j.value("mouseSensitivity", mouseSensitivity), 0.001f, 0.05f);
 }
 
@@ -42,7 +41,6 @@ void Settings::Save()
 	j["visualOffsetMs"] = visualOffsetMs;
 	j["layerGuide"] = layerGuide;
 	j["fastSlow"] = fastSlow;
-	j["showFps"] = showFps;
 	j["mouseSensitivity"] = mouseSensitivity;
 
 	std::ofstream ofs(SETTINGS_PATH);

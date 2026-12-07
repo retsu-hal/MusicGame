@@ -36,7 +36,6 @@ private:
 
 	// 段
 	int m_PlayLayer = 0;		  // 今いる段 0:下段 1:上段(判定はこっちを見る)
-	float m_PlayLayerAnim = 0.0f; // 見た目用。0〜1 をなめらかに動く
 
 	// カーソル
 	float m_CursorX = 0.0f;
@@ -65,7 +64,6 @@ public:
 
 	const Chart &GetChart() const { return m_Chart; }
 	int GetPlayLayer() const { return m_PlayLayer; }
-	float GetPlayLayerAnim() const { return m_PlayLayerAnim; }
 	bool IsFinished() const { return m_Finished; }
 	float GetCursorX() const { return m_CursorX; }
 	float GetFlickMove() const;

@@ -140,7 +140,6 @@ static const ItemImage ITEM_IMAGE[SettingsScene::TAB_MAX][SettingsScene::ROW_MAX
 		{ L"asset\\texture\\04_Setting\\text\\resolution.png",    177.0f, L"asset\\texture\\04_Setting\\text\\jp_resolution.png",    230.0f, 38.0f },
 		{ L"asset\\texture\\04_Setting\\text\\v_sync.png",        108.0f, L"asset\\texture\\04_Setting\\text\\jp_v_sync.png",        266.0f, 36.0f },
 		{ L"asset\\texture\\04_Setting\\text\\bg_brightness.png", 221.0f, L"asset\\texture\\04_Setting\\text\\jp_bg_brightness.png", 212.0f, 38.0f },
-		{ L"asset\\texture\\04_Setting\\text\\show_fps.png",      147.0f, L"asset\\texture\\04_Setting\\text\\jp_show_fps.png",      248.0f, 36.0f },
 	},
 };
 
@@ -334,12 +333,6 @@ void SettingsScene::Init()
 	m_ScreenFull->Init(0.0f, 0.0f, FULLSCREEN_W, VALUE_IMAGE_H, L"asset\\texture\\04_Setting\\text\\setting_value_fullscreen.png");
 
 	m_ShownFullscreen = IsFullscreen();
-
-	m_FpsOn = Manager::AddGameObject<Polygon2D>();		
-	m_FpsOn->Init(0.0f, 0.0f, ON_W, VALUE_IMAGE_H, L"asset\\texture\\04_Setting\\text\\setting_value_on.png");
-
-	m_FpsOff = Manager::AddGameObject<Polygon2D>();	
-	m_FpsOff->Init(0.0f, 0.0f, OFF_W, VALUE_IMAGE_H, L"asset\\texture\\04_Setting\\text\\setting_value_off.png");
 
 	UpdateLook();
 
@@ -772,32 +765,6 @@ void SettingsScene::UpdateLook()
 			PlaceArrows(left, centerY);
 		}
 	}
-
-	//SHOW FPS
-	{
-		bool  selected = showDisplay && (m_Row == DP_SHOW_FPS);
-		float centerY = ROW_Y + ROW_H * DP_SHOW_FPS + VALUE_OFFSET_Y;
-		float right = selected ? VALUE_RIGHT - ARROW_SIZE - ARROW_GAP : VALUE_RIGHT;
-
-		XMFLOAT4 color = selected ? COLOR_SELECTED : COLOR_NORMAL;
-		color.w = showDisplay ? 1.0f : 0.0f;
-
-		bool on = Settings::showFps;
-
-		Polygon2D* show = on ? m_FpsOn : m_FpsOff;		// 出す方
-		Polygon2D* hide = on ? m_FpsOff : m_FpsOn;		// 隠す方
-		float width = on ? ON_W : OFF_W;
-
-		float left = right - width;
-		show->SetRect(left, centerY - VALUE_IMAGE_CENTER, width, VALUE_IMAGE_H);
-		show->SetColor(color);
-		hide->SetAlpha(0.0f);
-
-		if (selected)
-		{
-			PlaceArrows(left, centerY);
-		}
-	}
 }
 //==============================================================================
 //今のタブの項目の数
@@ -1029,10 +996,6 @@ bool SettingsScene::ChangeDisplay(int row, int dir)
 		case DP_SCREEN_MODE:
 			ToggleFullscreen();		// main.cpp の関数。切り替えて、Settings::fullscreen を更新して保存までする
 			break;					// WINDOW と FULLSCREEN の2つしかないので、dir(向き)は関係ない
-
-		case DP_SHOW_FPS:						
-			Settings::showFps = !Settings::showFps;	// A でも D でも ON ⇔ OFF
-			break;
 
 		default:
 			return false;			// ほかの項目はまだ作っていない

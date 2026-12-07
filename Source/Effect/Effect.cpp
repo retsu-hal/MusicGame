@@ -126,7 +126,7 @@ void Effect::Draw()
 
     // 今いる面の判定ラインの、画面での高さ(奥行き 0 なので世界の 1 = 画面の 1 ピクセル)
     const Layout L;
-    const float lineY = L.judgeLineY - UPPER_HEIGHT * noteManager->GetPlayLayerAnim();
+    const float lineY = L.judgeLineY - UPPER_HEIGHT ;
     const float centerX = SCREEN_WIDTH * 0.5f;
 
     // ----- 共通の設定(最初に 1 回) -----

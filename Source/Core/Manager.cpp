@@ -22,10 +22,6 @@ float Manager::m_ChangeSceneTime = 5.0f;
 
 float Manager::m_DeltaTime = 1.0f / 60.0f;
 
-int Manager::m_FpsFrames = 0;
-DWORD Manager::m_FpsLastTime = 0;
-int Manager::m_Fps = 0;
-
 bool Manager::m_ShowDebug = false;
 bool Manager::m_DebugChangedMouse = false;
 
@@ -50,8 +46,6 @@ void Manager::Init()
 
 	ImGui_ImplWin32_Init(GetWindow());
 	ImGui_ImplDX11_Init(Renderer::GetDevice(), Renderer::GetDeviceContext());
-
-	m_FpsLastTime = timeGetTime();
 
 	ChangeScene<TitleScene>();
 }
@@ -199,50 +193,12 @@ void Manager::Draw()
 		}
 	}
 
-	// デバッグ表示（ImGui::Render より前に線をためる）
-
-	DrawFps();
-
+	// デバッグ表示
 	ImGui::Render();
 	ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 
 	Renderer::End();
 }
-
-//==============================================================================
-// FPS を数えて、SHOW FPS が ON なら右上に描く
-//==============================================================================
-void Manager::DrawFps()
-{
-	// 数える(OFF のときも数えておくと、ON にした瞬間から正しい値が出る)
-	m_FpsFrames++;
-
-	DWORD now = timeGetTime();
-	DWORD elapsed = now - m_FpsLastTime; // 数え始めてから何ミリ秒たったか
-
-	if (elapsed >= 1000) // 1秒たったら
-	{
-		m_Fps = (int)std::lround(m_FpsFrames * 1000.0 / elapsed); // 1秒あたりに直す
-		m_FpsFrames = 0;										  // 次の1秒を数え直す
-		m_FpsLastTime = now;
-	}
-
-	if (!Settings::showFps)
-	{
-		return;
-	}
-
-	// 右上に置く。プレイ画面だけ、右上の「SCORE」と重ならないように左にずらす
-	float right = SCREEN_WIDTH - 30.0f;
-	if (dynamic_cast<GameScene *>(m_Scene) != nullptr)
-	{
-		right = SCREEN_WIDTH - 110.0f;
-	}
-
-	char text[16];
-	snprintf(text, sizeof(text), "%d FPS", m_Fps);
-}
-
 
 //==============================================================================
 // F1 のデバッグ画面：設定の全項目・カメラ・楽曲のスキップ
@@ -281,8 +237,6 @@ void Manager::DrawDebugWindow()
 		bool full = IsFullscreen();
 		if (ImGui::Checkbox("フルスクリーン", &full))
 			ToggleFullscreen();
-
-		ImGui::Checkbox("FPS 表示", &Settings::showFps);
 
 		// 音量：どれか変わったら XAudio2 に反映
 		bool volChanged = false;
