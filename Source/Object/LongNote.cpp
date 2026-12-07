@@ -162,7 +162,7 @@ void LongNote::Draw()
 		zEnd = std::min(zEnd, Z_FAR); // 奥ははみ出さない
 
 		float x = (n.lane + 0.5f - LANE_COUNT * 0.5f) * m_Layout.laneWidth;
-		float y = (n.layer == 1) ? UPPER_HEIGHT : 0.0f;
+		float y = LayerHeight(n.layer);
 
 		// マトリックス設定(帯の真ん中に、帯の長さで)
 
@@ -175,7 +175,10 @@ void LongNote::Draw()
 
 		// マテリアル設定(押してる間は明るく)
 		MATERIAL material{};
-		material.Diffuse = XMFLOAT4(1.0f, 1.0f, 1.0f, holding ? 1.0f : 0.6f);
+		float alpha = 0.6f;
+		if (holding)
+			alpha = 1.0f;
+		material.Diffuse = XMFLOAT4(1.0f, 1.0f, 1.0f, alpha);
 		material.TextureEnable = true;
 		Renderer::SetMaterial(material);
 
@@ -201,8 +204,10 @@ void LongNote::Draw()
 
 		// マテリアル設定(段ごとの色。始点と終点は同じ色)
 		MATERIAL material{};
-		material.Diffuse = (n.layer == 1) ? XMFLOAT4(0.78f, 0.59f, 1.0f, 1.0f)	// 上段:紫 (200, 150, 255)
-																	: XMFLOAT4(0.43f, 0.88f, 1.0f, 1.0f); // 下段:水色 (110, 225, 255)
+		if (n.layer == 1)
+			material.Diffuse = XMFLOAT4(0.78f, 0.59f, 1.0f, 1.0f);	// 上段:紫 (200, 150, 255)
+		else
+			material.Diffuse = XMFLOAT4(0.43f, 0.88f, 1.0f, 1.0f);	// 下段:水色 (110, 225, 255)
 		material.TextureEnable = true;
 		Renderer::SetMaterial(material);
 
@@ -213,7 +218,7 @@ void LongNote::Draw()
 
 			XMMATRIX WorldMatrix, RotMatrix, TransMatrix;
 			// マトリックス設定
-			TransMatrix = XMMatrixTranslation((n.lane + 0.5f - LANE_COUNT * 0.5f) * m_Layout.laneWidth, (n.layer == 1) ? UPPER_HEIGHT : 0.0f, z);
+			TransMatrix = XMMatrixTranslation((n.lane + 0.5f - LANE_COUNT * 0.5f) * m_Layout.laneWidth, LayerHeight(n.layer), z);
 			RotMatrix = XMMatrixRotationRollPitchYaw(XM_PIDIV2, 0.0f, 0.0f);
 			WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
 			Renderer::SetWorldMatrix(WorldMatrix);
@@ -321,7 +326,10 @@ void LongNote::JudgeTicks(LongData &note, double now, bool held)
 	// 時刻を過ぎた中継点を、その瞬間に押しているかで判定
 	while (note.nextTick < (int)note.ticks.size() && now >= note.ticks[note.nextTick])
 	{
-		m_Manager->OnJudge(held ? Judge::Perfect : Judge::Miss, note.lane, 0.0, 0); // 輪は出さない
+		Judge judge = Judge::Miss;
+		if (held)
+			judge = Judge::Perfect;
+		m_Manager->OnJudge(judge, note.lane, 0.0, 0); // 輪は出さない
 		note.nextTick++;
 	}
 }
@@ -352,7 +360,12 @@ void LongNote::JudgeEnd(LongData &note, double now, bool held, bool released)
 
 	// 終点の時刻になった → 押していれば PERFECT、離していれば MISS
 	if (diff >= 0.0)
-		SetJudge(note, held ? Judge::Perfect : Judge::Miss, 0.0);
+	{
+		if (held)
+			SetJudge(note, Judge::Perfect, 0.0);
+		else
+			SetJudge(note, Judge::Miss, 0.0);
+	}
 }
 
 void LongNote::SetJudge(LongData &note, Judge judge, double diff)

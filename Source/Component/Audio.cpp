@@ -116,7 +116,11 @@ void Audio::Load(const char *FileName, TYPE type)
 		m_SampleRate = wfx.nSamplesPerSec;
 	}
 
-	XAUDIO2_SEND_DESCRIPTOR send = { 0, (type == TYPE_MUSIC) ? m_MusicSubmix : m_SeSubmix };
+	// 曲は曲用、効果音は効果音用のサブミックスに流す
+	IXAudio2SubmixVoice* output = m_SeSubmix;
+	if (type == TYPE_MUSIC)
+		output = m_MusicSubmix;
+	XAUDIO2_SEND_DESCRIPTOR send = { 0, output };
 	XAUDIO2_VOICE_SENDS     sendList = { 1, &send };
 
 	// サウンドソース生成

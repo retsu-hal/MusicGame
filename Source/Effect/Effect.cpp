@@ -96,10 +96,14 @@ void Effect::Show(Judge judge, int lane, int width, double diff)
     m_JudgeTime = 0.0f;
 
     // FAST / SLOW は GREAT・GOOD・BAD のときだけ。diff がマイナス = 早い
+    m_Timing = 0;
     if (judge == Judge::Great || judge == Judge::Good || judge == Judge::Bad)
-        m_Timing = (diff < 0.0) ? -1 : 1;
-    else
-        m_Timing = 0;
+    {
+        if (diff < 0.0)
+            m_Timing = -1;
+        else
+            m_Timing = 1;
+    }
 
     // 2. 輪(MISS と、幅 0 のときは出さない)
     if (judge != Judge::Miss && width > 0)
@@ -187,7 +191,9 @@ void Effect::Draw()
     if (m_Judge != Judge::None && m_JudgeTime < SHOW_TIME)
     {
         // 出た瞬間は 1.3 倍、POP_TIME かけて 1 倍に戻す
-        float pop = (m_JudgeTime < POP_TIME) ? 1.3f - 0.3f * (m_JudgeTime / POP_TIME) : 1.0f;
+        float pop = 1.0f;
+        if (m_JudgeTime < POP_TIME)
+            pop = 1.3f - 0.3f * (m_JudgeTime / POP_TIME);
 
         // 最後の FADE_TIME で薄くする
         float fade = std::clamp((SHOW_TIME - m_JudgeTime) / FADE_TIME, 0.0f, 1.0f);
@@ -212,7 +218,9 @@ void Effect::Draw()
         // ----- 3. FAST / SLOW(判定文字の上) -----
         if (m_Timing != 0)
         {
-            float w = (m_Timing < 0) ? 71.0f : 80.0f; // 画像の幅(高さは 41)
+            float w = 80.0f; // 画像の幅(高さは 41)。SLOW が 80、FAST が 71
+            if (m_Timing < 0)
+                w = 71.0f;
             float fy = y - JUDGE_H * 0.5f;            // 判定文字の画像の上の端
 
             // マトリックス設定(下の端が fy なので、真ん中は fy - 41 / 2)
@@ -222,12 +230,16 @@ void Effect::Draw()
             Renderer::SetWorldMatrix(WorldMatrix);
 
             // マテリアル設定
-            material.Diffuse = (m_Timing < 0) ? XMFLOAT4(0.435f, 0.890f, 1.0f, fade) // FAST 水色
-                                              : XMFLOAT4(1.0f, 0.55f, 0.75f, fade);  // SLOW ピンク
+            if (m_Timing < 0)
+                material.Diffuse = XMFLOAT4(0.435f, 0.890f, 1.0f, fade); // FAST 水色
+            else
+                material.Diffuse = XMFLOAT4(1.0f, 0.55f, 0.75f, fade);   // SLOW ピンク
             Renderer::SetMaterial(material);
 
             // テクスチャ設定・描画
-            ID3D11ShaderResourceView *texture = (m_Timing < 0) ? m_FastTex : m_SlowTex;
+            ID3D11ShaderResourceView *texture = m_SlowTex;
+            if (m_Timing < 0)
+                texture = m_FastTex;
             Renderer::GetDeviceContext()->PSSetShaderResources(0, 1, &texture);
             Renderer::GetDeviceContext()->Draw(4, 0);
         }

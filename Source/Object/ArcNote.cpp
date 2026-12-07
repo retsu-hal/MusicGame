@@ -129,7 +129,10 @@ void ArcNote::Update()
 			bool ok = std::fabs(cursorX - XAt(a, t)) <= ON_WIDTH;
 
 			int lane = std::clamp((int)XAt(a, t), 0, LANE_COUNT - 1); // 光らせるレーン(x の下のレーン)
-			m_Manager->OnJudge(ok ? Judge::Perfect : Judge::Miss, lane, 0.0, 0);
+			Judge judge = Judge::Miss;
+			if (ok)
+				judge = Judge::Perfect;
+			m_Manager->OnJudge(judge, lane, 0.0, 0);
 			a.nextCheck++;
 		}
 	}
@@ -159,7 +162,7 @@ void ArcNote::Draw()
 
 	for (const ArcData &arc : m_Arcs)
 	{
-		m_Layout.height = (arc.layer == 1) ? UPPER_HEIGHT : 0.0f;
+		m_Layout.height = LayerHeight(arc.layer);
 
 		D3D11_MAPPED_SUBRESOURCE msr;
 		Renderer::GetDeviceContext()->Map(m_vertexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &msr);
@@ -237,7 +240,7 @@ void ArcNote::Draw()
 		if (!arc.OnCursor)
 			continue; // 乗ってないときは印を出さない
 
-		m_Layout.height = (arc.layer == 1) ? UPPER_HEIGHT : 0.0f;
+		m_Layout.height = LayerHeight(arc.layer);
 		TransMatrix = XMMatrixTranslation((XAt(arc, now) - LANE_COUNT * 0.5f) * m_Layout.laneWidth, m_Layout.height, 0.0f);
 		WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
 		Renderer::SetWorldMatrix(WorldMatrix);
@@ -311,7 +314,9 @@ void ArcNote::Reset(double startSec)
 	{
 		a.OnCursor = false;
 		// 途中から再生なら、始まっているアークは丸ごと飛ばす(ロングと同じ)
-		a.nextCheck = (a.checks.front() < startSec) ? (int)a.checks.size() : 0;
+		a.nextCheck = 0;
+		if (a.checks.front() < startSec)
+			a.nextCheck = (int)a.checks.size();
 	}
 }
 
@@ -337,7 +342,9 @@ float ArcNote::XAt(const ArcData &arc, double time)
 
 		// s[i] と s[i+1] のあいだ → 割合で混ぜる
 		double span = s[i + 1].time - s[i].time;
-		float t = (span > 0.0) ? (float)((time - s[i].time) / span) : 1.0f;
+		float t = 1.0f;
+		if (span > 0.0)
+			t = (float)((time - s[i].time) / span);
 		return s[i].x + (s[i + 1].x - s[i].x) * t;
 	}
 	return s.back().x;

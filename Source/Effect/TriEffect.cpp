@@ -30,10 +30,15 @@ void TriEffect::Spawn(TriParticle &p, bool first)
 {
     const float half = LANE_COUNT * Layout::laneWidth * 0.5f;
 
-    float side = (Rand(0.0f, 1.0f) < 0.5f) ? -1.0f : 1.0f;
+    float side = 1.0f;
+    if (Rand(0.0f, 1.0f) < 0.5f)
+        side = -1.0f;
     p.pos.x = side * Rand(half + 120.0f, 3200.0f);
     p.pos.y = Rand(0.0f, 1300.0f);
-    p.pos.z = first ? Rand(0.0f, SPAWN_Z_MAX) : Rand(SPAWN_Z_MIN, SPAWN_Z_MAX);
+    if (first)
+        p.pos.z = Rand(0.0f, SPAWN_Z_MAX);
+    else
+        p.pos.z = Rand(SPAWN_Z_MIN, SPAWN_Z_MAX);
 
     p.size = Rand(44.0f, 100.0f);
     p.tilt = Rand(-0.4f, 0.4f);
@@ -159,7 +164,9 @@ void TriEffect::Draw()
         // 筋の長さ:奥行き streakZ ぶんの線を、この奥行きに立てた板の長さに直したもの
         float length = r * streakZ / (depth + streakZ);
 
-        const XMFLOAT3 &c = p.cyan ? COLOR_CYAN : COLOR_WHITE;
+        XMFLOAT3 c = COLOR_WHITE;
+        if (p.cyan)
+            c = COLOR_CYAN;
         XMMATRIX TransMatrix = XMMatrixTranslation(p.pos.x, p.pos.y, p.pos.z);
 
         // ----- 1. 筋(画像なし。頂点のアルファでグラデ) -----

@@ -11,6 +11,10 @@ constexpr float Z_FAR = 2400.0f;	   // 床の奥の端
 constexpr float Z_NEAR = -110.0f;	   // 床の手前の端
 constexpr int LANE_COUNT = 5;		   // レーンの数
 constexpr float UPPER_HEIGHT = 200.0f; // 上段の高さ
+constexpr float FLOOR_Y = 200.0f;      // 下段の床の高さ(カメラ 1010 に合わせた)
+
+// 段の高さ。0 = 下段、1 = 上段。床・判定ライン・ノーツ・拍の線はみんなこれを使う
+inline float LayerHeight(int layer) { return FLOOR_Y + UPPER_HEIGHT * layer; }
 
 // レーンの並び方。レーン上の位置と奥行きを、3D の世界座標にする
 struct Layout
@@ -45,6 +49,7 @@ private:
 	ID3D11ShaderResourceView* m_KeyTex[LANE_COUNT] = {};
 	const ShaderSet *m_Shader = nullptr;
 	const ShaderSet* m_NeonShader = nullptr;
+	const ShaderSet* m_FloorShader = nullptr; // 床+押したレーンの光(LaneFloorPS)
 	float m_Glow[LANE_COUNT] = {};
 	NeonParam m_Neon;
 

@@ -109,10 +109,15 @@ void ShardEffect::Spawn(Shard& s, bool first)
     const float half = LANE_COUNT * Layout::laneWidth * 0.5f; // レーンの半分の幅
 
     // レーンにかぶらないように、左右どちらかの外側へ
-    float side = (Rand(0.0f, 1.0f) < 0.5f) ? -1.0f : 1.0f;
+    float side = 1.0f;
+    if (Rand(0.0f, 1.0f) < 0.5f)
+        side = -1.0f;
     s.pos.x = side * Rand(half + 400.0f, half + 1800.0f);
     s.pos.y = Rand(200.0f, 1700.0f);
-    s.pos.z = first ? Rand(200.0f, SPAWN_Z_MAX) : Rand(SPAWN_Z_MIN, SPAWN_Z_MAX);
+    if (first)
+        s.pos.z = Rand(200.0f, SPAWN_Z_MAX);
+    else
+        s.pos.z = Rand(SPAWN_Z_MIN, SPAWN_Z_MAX);
 
     s.rot = XMFLOAT3(Rand(0.0f, XM_2PI), Rand(0.0f, XM_2PI), Rand(0.0f, XM_2PI));
     s.spin = XMFLOAT3(Rand(-0.35f, 0.35f), Rand(-0.35f, 0.35f), Rand(-0.2f, 0.2f));

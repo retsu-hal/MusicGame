@@ -107,9 +107,15 @@ void PauseMenu::Close()
 // メニューの部品(カウントの数字と暗い板以外)をまとめて出す / 消す
 void PauseMenu::ShowMenu(bool show)
 {
-    float a = show ? 1.0f : 0.0f;
+    float a = 0.0f;
+    float cursorA = 0.0f;
+    if (show)
+    {
+        a = 1.0f;
+        cursorA = COLOR_CURSOR.w; // 帯だけ元が半透明なので、元の濃さに戻す
+    }
     m_Pause->SetAlpha(a);
-    m_Cursor->SetAlpha(show ? COLOR_CURSOR.w : 0.0f); // 帯だけ元が半透明なので、元の濃さに戻す
+    m_Cursor->SetAlpha(cursorA);
     m_CursorLine->SetAlpha(a);
     for (Polygon2D *text : m_MenuText)
         text->SetAlpha(a);
@@ -192,7 +198,12 @@ PauseMenu::RESULT PauseMenu::Update()
 void PauseMenu::UpdateMenuLook()
 {
     for (int i = 0; i < MENU_MAX; i++)
-        m_MenuText[i]->SetColor(i == m_Select ? COLOR_SELECTED : COLOR_NORMAL);
+    {
+        if (i == m_Select)
+            m_MenuText[i]->SetColor(COLOR_SELECTED);
+        else
+            m_MenuText[i]->SetColor(COLOR_NORMAL);
+    }
 
     // 帯と線を選んでいる行へ動かす(Init で置いた CONTINUE の行からのずらし量)
     Vector3 offset(0.0f, MENU_PITCH * m_Select, 0.0f);

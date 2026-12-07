@@ -41,5 +41,10 @@ public:
     void Load(const Chart &chart) override;
     void Reset(double startSec) override;
     int GetJudgeCount() const override { return (int)m_Notes.size(); }
-    double GetLastTime() const override { return m_Notes.empty() ? 0.0 : m_Notes.back().time; }
+    double GetLastTime() const override
+    {
+        if (m_Notes.empty())
+            return 0.0;
+        return m_Notes.back().time;
+    }
 };

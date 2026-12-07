@@ -102,6 +102,9 @@
     <ClCompile Include="Source\Object\Lane.cpp">
       <Filter>Object</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Object\BeatLine.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
     <ClCompile Include="Source\Object\Camera.cpp">
       <Filter>Object</Filter>
     </ClCompile>
@@ -254,6 +257,9 @@
     <ClInclude Include="Source\Object\Lane.h">
       <Filter>Object</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Object\BeatLine.h">
+      <Filter>Object</Filter>
+    </ClInclude>
     <ClInclude Include="Source\Object\Camera.h">
       <Filter>Object</Filter>
     </ClInclude>
@@ -350,6 +356,9 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="shader\LaneLinePS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="shader\LaneFloorPS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>

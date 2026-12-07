@@ -384,7 +384,11 @@ void SettingsScene::Update()
 	//フェード
 	m_FadeTime += Manager::GetDeltaTime();
 	float t = std::min(m_FadeTime / FADE_TIME, 1.0f);	// 0 → 1 に進む割合
-	m_Fade->SetAlpha(m_IsLeaving ? t : 1.0f - t);		// 出ていくときは濃く、入ってきたときは薄く
+	// 出ていくときは濃く、入ってきたときは薄く
+	if (m_IsLeaving)
+		m_Fade->SetAlpha(t);
+	else
+		m_Fade->SetAlpha(1.0f - t);
 
 	if (m_IsLeaving)
 	{
@@ -486,7 +490,9 @@ void SettingsScene::Update()
 		int wheel = Input::GetMouseWheel();
 		if (wheel != 0)
 		{
-			int row = m_Row + (wheel > 0 ? -1 : 1);			// 奥に回すと上の行、手前に回すと下の行
+			int row = m_Row + 1;			// 奥に回すと上の行、手前に回すと下の行
+			if (wheel > 0)
+				row = m_Row - 1;
 			row = std::clamp(row, 0, GetRowCount() - 1);	// 一番上・一番下で止める
 
 			if (row != m_Row)
@@ -539,7 +545,11 @@ void SettingsScene::Update()
 			int arrow = HitArrow(mouseX, mouseY);		// ◀ なら -1、▶ なら +1
 			if (arrow != 0)
 			{
-				bool changed = (m_Tab == TAB_GAMEPLAY) ? ChangeGameplay(m_Row, arrow) : ChangeDisplay(m_Row, arrow);
+				bool changed = false;
+				if (m_Tab == TAB_GAMEPLAY)
+					changed = ChangeGameplay(m_Row, arrow);
+				else
+					changed = ChangeDisplay(m_Row, arrow);
 				if (changed)
 				{
 					m_SelectSE->Play();
@@ -582,7 +592,10 @@ void SettingsScene::UpdateLook()
 	//タブの色
 	for (int t = 0; t < TAB_MAX; t++)
 	{
-		m_TabText[t]->SetColor(t == m_Tab ? COLOR_SELECTED : COLOR_NORMAL);
+		if (t == m_Tab)
+			m_TabText[t]->SetColor(COLOR_SELECTED);
+		else
+			m_TabText[t]->SetColor(COLOR_NORMAL);
 	}
 
 	//タブの帯と線を選んでいるタブへ動かす(Init で置いた1つ目からのずらし量)
@@ -603,10 +616,21 @@ void SettingsScene::UpdateLook()
 			bool show = (t == m_Tab);				// 今のタブの項目か
 			bool selected = show && (r == m_Row);	// 選択中の行か
 
-			XMFLOAT4 nameColor = selected ? COLOR_SELECTED : COLOR_NORMAL;
-			XMFLOAT4 descColor = selected ? COLOR_ACCENT : COLOR_NORMAL;	// 選択中の説明は水色(モックアップどおり)
-			nameColor.w = show ? 1.0f : 0.0f;		// 今のタブ以外は透明にして隠す
-			descColor.w = show ? 1.0f : 0.0f;
+			XMFLOAT4 nameColor = COLOR_NORMAL;
+			XMFLOAT4 descColor = COLOR_NORMAL;
+			if (selected)
+			{
+				nameColor = COLOR_SELECTED;
+				descColor = COLOR_ACCENT;	// 選択中の説明は水色(モックアップどおり)
+			}
+			// 今のタブ以外は透明にして隠す
+			nameColor.w = 0.0f;
+			descColor.w = 0.0f;
+			if (show)
+			{
+				nameColor.w = 1.0f;
+				descColor.w = 1.0f;
+			}
 
 			m_ItemName[t][r]->SetColor(nameColor);
 			m_ItemDesc[t][r]->SetColor(descColor);
@@ -617,7 +641,10 @@ void SettingsScene::UpdateLook()
 	int count = GetRowCount();
 	for (int r = 0; r < ROW_MAX; r++)
 	{
-		m_RowLine[r]->SetAlpha(r < count ? 0.3f : 0.0f);
+		if (r < count)
+			m_RowLine[r]->SetAlpha(0.3f);
+		else
+			m_RowLine[r]->SetAlpha(0.0f);
 	}
 
 	//行の帯と線を選んでいる行へ動かす
@@ -630,7 +657,9 @@ void SettingsScene::UpdateLook()
 	{
 		bool show = (m_Tab == TAB_AUDIO);
 		bool selected = show && (r == m_Row);
-		float alpha = show ? 1.0f : 0.0f;
+		float alpha = 0.0f;
+		if (show)
+			alpha = 1.0f;
 
 		int   value = *VOLUME[r];			// この行の音量(0〜100)
 		float rate = value / 100.0f;		// 0.0〜1.0 に直す
@@ -638,12 +667,16 @@ void SettingsScene::UpdateLook()
 
 		//うすい線(全体)
 		XMFLOAT4 backColor = COLOR_NORMAL;
-		backColor.w = show ? 0.25f : 0.0f;
+		backColor.w = 0.0f;
+		if (show)
+			backColor.w = 0.25f;
 		m_SliderBack[r]->SetColor(backColor);
 
 		//色付きの線(左端から値のところまで)
 		m_SliderFill[r]->SetRect(SLIDER_X, y - SLIDER_H * 0.5f, SLIDER_W * rate, SLIDER_H);
-		XMFLOAT4 fillColor = selected ? COLOR_ACCENT : COLOR_SLIDER;	// 選択中は水色、ほかは紫
+		XMFLOAT4 fillColor = COLOR_SLIDER;	// 選択中は水色、ほかは紫
+		if (selected)
+			fillColor = COLOR_ACCENT;
 		fillColor.w = alpha;
 		m_SliderFill[r]->SetColor(fillColor);
 
@@ -663,8 +696,12 @@ void SettingsScene::UpdateLook()
 			m_VolumeDigit[r][d]->SetUV((num % 4) * 0.25f, (num / 4) * 0.25f, 0.25f, 0.25f);
 
 			bool visible = (d == 0) || (value >= place);	// 一の位はいつも出す。それより上は、その桁まで数があるときだけ
-			XMFLOAT4 numColor = selected ? COLOR_SELECTED : COLOR_NORMAL;
-			numColor.w = (show && visible) ? 1.0f : 0.0f;
+			XMFLOAT4 numColor = COLOR_NORMAL;
+			if (selected)
+				numColor = COLOR_SELECTED;
+			numColor.w = 0.0f;
+			if (show && visible)
+				numColor.w = 1.0f;
 			m_VolumeDigit[r][d]->SetColor(numColor);
 
 			place *= 10;
@@ -681,11 +718,17 @@ void SettingsScene::UpdateLook()
 	{
 		bool  selected = showGameplay && (r == m_Row);
 		float centerY = ROW_Y + ROW_H * r + VALUE_OFFSET_Y;						// この行の値の真ん中の高さ
-		float right = selected ? VALUE_RIGHT - ARROW_SIZE - ARROW_GAP : VALUE_RIGHT;	// 選択中は ▶ の分だけ内側
+		float right = VALUE_RIGHT;
+		if (selected)
+			right = VALUE_RIGHT - ARROW_SIZE - ARROW_GAP;	// 選択中は ▶ の分だけ内側
 		float left = right;													// 値の左端(◀ を置く位置に使う)
 
-		XMFLOAT4 color = selected ? COLOR_SELECTED : COLOR_NORMAL;
-		color.w = showGameplay ? 1.0f : 0.0f;
+		XMFLOAT4 color = COLOR_NORMAL;
+		if (selected)
+			color = COLOR_SELECTED;
+		color.w = 0.0f;
+		if (showGameplay)
+			color.w = 1.0f;
 
 		char text[8] = "";		// 値を文字にしたもの
 
@@ -699,7 +742,9 @@ void SettingsScene::UpdateLook()
 			case GP_JUDGE_OFFSET:
 			case GP_VISUAL_OFFSET:
 				{
-					float ms = (r == GP_JUDGE_OFFSET) ? Settings::offsetMs : Settings::visualOffsetMs;
+					float ms = Settings::visualOffsetMs;
+					if (r == GP_JUDGE_OFFSET)
+						ms = Settings::offsetMs;
 					snprintf(text, sizeof(text), "%+d", (int)std::lround(ms));			// 0 → "+0"、-15 → "-15"
 
 					float msLeft = right - MS_W;										// 「ms」を一番右に置く
@@ -713,11 +758,19 @@ void SettingsScene::UpdateLook()
 			case GP_LAYER_GUIDE:
 			case GP_FAST_SLOW:
 				{
-					bool on = (r == GP_LAYER_GUIDE) ? Settings::layerGuide : Settings::fastSlow;
+					bool on = Settings::fastSlow;
+					if (r == GP_LAYER_GUIDE)
+						on = Settings::layerGuide;
 
-					Polygon2D* show = on ? m_ValueOn[r] : m_ValueOff[r];		// 出す方
-					Polygon2D* hide = on ? m_ValueOff[r] : m_ValueOn[r];		// 隠す方
-					float width = on ? ON_W : OFF_W;
+					Polygon2D* show = m_ValueOff[r];		// 出す方
+					Polygon2D* hide = m_ValueOn[r];		// 隠す方
+					float width = OFF_W;
+					if (on)
+					{
+						show = m_ValueOn[r];
+						hide = m_ValueOff[r];
+						width = ON_W;
+					}
 
 					left = right - width;
 					show->SetRect(left, centerY - VALUE_IMAGE_CENTER, width, VALUE_IMAGE_H);
@@ -743,17 +796,29 @@ void SettingsScene::UpdateLook()
 	{
 		bool  selected = showDisplay && (m_Row == DP_SCREEN_MODE);
 		float centerY = ROW_Y + ROW_H * DP_SCREEN_MODE + VALUE_OFFSET_Y;
-		float right = selected ? VALUE_RIGHT - ARROW_SIZE - ARROW_GAP : VALUE_RIGHT;
+		float right = VALUE_RIGHT;
+		if (selected)
+			right = VALUE_RIGHT - ARROW_SIZE - ARROW_GAP;
 
-		XMFLOAT4 color = selected ? COLOR_SELECTED : COLOR_NORMAL;
-		color.w = showDisplay ? 1.0f : 0.0f;
+		XMFLOAT4 color = COLOR_NORMAL;
+		if (selected)
+			color = COLOR_SELECTED;
+		color.w = 0.0f;
+		if (showDisplay)
+			color.w = 1.0f;
 
 		bool full = IsFullscreen();
 		m_ShownFullscreen = full;									// 描いた状態を覚えておく
 
-		Polygon2D* show = full ? m_ScreenFull : m_ScreenWindow;	// 出す方
-		Polygon2D* hide = full ? m_ScreenWindow : m_ScreenFull;		// 隠す方
-		float width = full ? FULLSCREEN_W : WINDOW_W;
+		Polygon2D* show = m_ScreenWindow;	// 出す方
+		Polygon2D* hide = m_ScreenFull;		// 隠す方
+		float width = WINDOW_W;
+		if (full)
+		{
+			show = m_ScreenFull;
+			hide = m_ScreenWindow;
+			width = FULLSCREEN_W;
+		}
 
 		float left = right - width;
 		show->SetRect(left, centerY - VALUE_IMAGE_CENTER, width, VALUE_IMAGE_H);
@@ -973,7 +1038,9 @@ float SettingsScene::SetValueText(int row, const char* text, float right, float 
 
 		char  c = text[index];
 		int   cell = AtlasCell(c);
-		float step = (c == '.') ? DOT_STEP : DIGIT_STEP;	// 「.」だけ細い
+		float step = DIGIT_STEP;
+		if (c == '.')
+			step = DOT_STEP;	// 「.」だけ細い
 
 		x -= step;											// この文字の左端
 		float centerX = x + step * 0.5f;					// この文字の真ん中

@@ -152,7 +152,10 @@ namespace
 		if (s_Mode == mode)
 			return;
 
-		SetEvent((mode == Input::MOUSE_MODE_ABSOLUTE) ? s_AbsoluteMode : s_RelativeMode);
+		if (mode == Input::MOUSE_MODE_ABSOLUTE)
+			SetEvent(s_AbsoluteMode);
+		else
+			SetEvent(s_RelativeMode);
 
 		assert(s_Window != NULL);
 
@@ -442,8 +445,16 @@ void Input::Update()
 	if (state.positionMode == MOUSE_MODE_ABSOLUTE)
 	{
 		// 絶対座標モード：前フレームとの差が移動量
-		m_MouseMoveX = m_FirstUpdate ? 0 : state.x - m_MouseX;
-		m_MouseMoveY = m_FirstUpdate ? 0 : state.y - m_MouseY;
+		if (m_FirstUpdate)
+		{
+			m_MouseMoveX = 0;
+			m_MouseMoveY = 0;
+		}
+		else
+		{
+			m_MouseMoveX = state.x - m_MouseX;
+			m_MouseMoveY = state.y - m_MouseY;
+		}
 
 		m_MouseX = state.x;
 		m_MouseY = state.y;
@@ -456,7 +467,10 @@ void Input::Update()
 	}
 
 	// ホイールは累積値なので差分を取る
-	m_MouseWheel = m_FirstUpdate ? 0 : state.scrollWheelValue - m_OldWheelValue;
+	if (m_FirstUpdate)
+		m_MouseWheel = 0;
+	else
+		m_MouseWheel = state.scrollWheelValue - m_OldWheelValue;
 	m_OldWheelValue = state.scrollWheelValue;
 
 	m_FirstUpdate = false;

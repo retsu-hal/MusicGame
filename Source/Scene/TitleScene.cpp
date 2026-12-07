@@ -177,7 +177,11 @@ void TitleScene::Update()
 	//フェード
 	m_FadeTime += Manager::GetDeltaTime();
 	float t = std::min(m_FadeTime / FADE_TIME, 1.0f);	// 0 → 1 に進む割合
-	m_Fade->SetAlpha(m_IsLeaving ? t : 1.0f - t);		// 出ていくときは濃く、入ってきたときは薄く
+	// 出ていくときは濃く、入ってきたときは薄く
+	if (m_IsLeaving)
+		m_Fade->SetAlpha(t);
+	else
+		m_Fade->SetAlpha(1.0f - t);
 
 	if (m_IsLeaving)
 	{
@@ -268,7 +272,10 @@ void TitleScene::UpdateMenuLook()
 	for (int i = 0; i < MENU_MAX; i++)
 	{
 		bool selected = (i == m_Select);
-		m_MenuText[i]->SetColor(selected ? COLOR_SELECTED : COLOR_NORMAL);
+		if (selected)
+			m_MenuText[i]->SetColor(COLOR_SELECTED);
+		else
+			m_MenuText[i]->SetColor(COLOR_NORMAL);
 	}
 
 	//帯と線を選んでいる行へ動かす(Init で置いた START の行からのずらし量)
@@ -312,6 +319,14 @@ void TitleScene::OpenExitDialog()
 //==============================================================================
 void TitleScene::SetEscGuide(bool cancel)
 {
-	m_GuideEscExit->SetAlpha(cancel ? 0.0f : 1.0f);
-	m_GuideEscCancel->SetAlpha(cancel ? 1.0f : 0.0f);
+	if (cancel)
+	{
+		m_GuideEscExit->SetAlpha(0.0f);
+		m_GuideEscCancel->SetAlpha(1.0f);
+	}
+	else
+	{
+		m_GuideEscExit->SetAlpha(1.0f);
+		m_GuideEscCancel->SetAlpha(0.0f);
+	}
 }

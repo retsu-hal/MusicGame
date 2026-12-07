@@ -43,7 +43,12 @@ public:
 	void Pause();
 	void Resume();
 	double GetPlaybackTime() const;
-	double GetLength() const { return m_SampleRate ? (double)m_PlayLength / m_SampleRate : 0.0; }   // 曲の長さ（秒）
+	double GetLength() const   // 曲の長さ（秒）
+	{
+		if (m_SampleRate == 0)
+			return 0.0;
+		return (double)m_PlayLength / m_SampleRate;
+	}
 
 	void SetVolume(float volume) { m_SourceVoice->SetVolume(volume); }
 

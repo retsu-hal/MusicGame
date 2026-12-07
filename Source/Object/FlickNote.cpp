@@ -85,7 +85,9 @@ void FlickNote::Update()
     // 1. 振ったら、向き・位置・時刻が合うノーツを1個だけ取る
     if (std::fabs(move) >= FLICK_MOVE)
     {
-        const int dir = (move > 0.0f) ? 1 : -1;           // 振った向き
+        int dir = -1;           // 振った向き
+        if (move > 0.0f)
+            dir = 1;
         const float startX = m_Manager->GetFlickStartX(); // 振り始めの位置
 
         for (FlickData &n : m_Notes) // 時刻の順
@@ -170,11 +172,18 @@ void FlickNote::Draw()
 void FlickNote::DrawDir(int dir, float now, float speed)
 {
     // 3スライスの区切り。右向きは「しっぽ・伸ばす・矢印」、左向きは「矢印・伸ばす・しっぽ」
-    const float leftPart = (dir > 0) ? TAIL : HEAD;  // 左の区間の幅(レーン単位)
-    const float rightPart = (dir > 0) ? HEAD : TAIL; // 右の区間の幅
+    float leftPart = HEAD;  // 左の区間の幅(レーン単位)
+    float rightPart = TAIL; // 右の区間の幅
+    if (dir > 0)
+    {
+        leftPart = TAIL;
+        rightPart = HEAD;
+    }
 
     // テクスチャ設定(この向きの画像。DrawDir の中では変わらないので最初に 1 回)
-    ID3D11ShaderResourceView *texture = (dir > 0) ? m_RightTex : m_LeftTex;
+    ID3D11ShaderResourceView *texture = m_LeftTex;
+    if (dir > 0)
+        texture = m_RightTex;
     Renderer::GetDeviceContext()->PSSetShaderResources(0, 1, &texture);
 
     for (const FlickData &n : m_Notes)
@@ -206,8 +215,13 @@ void FlickNote::DrawDir(int dir, float now, float speed)
                 continue; // 幅 0(1レーンのときの真ん中)は描かない
 
             // 画像の横の区切り(u)。0 / 区切り1 / 区切り2 / 1
-            const float u1 = (dir > 0) ? 1.0f / 6.0f : 2.0f / 3.0f;
-            const float u2 = (dir > 0) ? 1.0f / 3.0f : 5.0f / 6.0f;
+            float u1 = 2.0f / 3.0f;
+            float u2 = 5.0f / 6.0f;
+            if (dir > 0)
+            {
+                u1 = 1.0f / 6.0f;
+                u2 = 1.0f / 3.0f;
+            }
             const float u[4] = { 0.0f, u1, u2, 1.0f };
 
             // UV 設定(Polygon2D の SetUV と同じ。縦は画像全部 0〜1)
@@ -224,7 +238,7 @@ void FlickNote::DrawDir(int dir, float now, float speed)
             XMMATRIX WorldMatrix, ScaleMatrix, RotMatrix, TransMatrix;
             ScaleMatrix = XMMatrixScaling((x[i + 1] - x[i]) * m_Layout.laneWidth, m_Layout.laneWidth * (64.0f / 120.0f), 1.0f);
             RotMatrix = XMMatrixRotationRollPitchYaw(XM_PIDIV2, 0.0f, 0.0f);
-            TransMatrix = XMMatrixTranslation(centerX, (n.layer == 1) ? UPPER_HEIGHT : 0.0f, z);
+            TransMatrix = XMMatrixTranslation(centerX, LayerHeight(n.layer), z);
             WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
             Renderer::SetWorldMatrix(WorldMatrix);
 
@@ -249,7 +263,9 @@ void FlickNote::Load(const Chart &chart)
         data.lane = n.lane;
         data.width = std::max(1, n.width); // 0 や マイナスと書かれていても 1 レーンにする
         data.layer = n.layer;
-        data.dir = (n.dir > 0) ? 1 : -1;
+        data.dir = -1;
+        if (n.dir > 0)
+            data.dir = 1;
         m_Notes.push_back(data);
     }
 }
@@ -257,7 +273,11 @@ void FlickNote::Load(const Chart &chart)
 void FlickNote::Reset(double startSec)
 {
     for (FlickData &n : m_Notes)
-        n.judge = (n.time < startSec) ? Judge::Skip : Judge::None;
+    {
+        n.judge = Judge::None;
+        if (n.time < startSec)
+            n.judge = Judge::Skip;
+    }
 }
 
 void FlickNote::SetJudge(FlickData &note, Judge judge, double diff)

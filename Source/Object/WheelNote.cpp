@@ -85,7 +85,9 @@ void WheelNote::Update()
 	// 1. 回したら、その向きのノーツを1個だけ取る
 	if (wheel != 0)
 	{
-		const int dir = (wheel > 0) ? 1 : -1; // 回した向き
+		int dir = -1; // 回した向き
+		if (wheel > 0)
+			dir = 1;
 
 		for (WheelData &n : m_Notes) // 時刻の順
 		{
@@ -168,18 +170,28 @@ void WheelNote::Draw()
 void WheelNote::DrawDir(int dir, float now, float speed)
 {
 	// 上フリックは下段にいるときに来る → 下段の高さ。下フリックはその逆
-	const float height = (dir > 0) ? 0.0f : UPPER_HEIGHT;
+	int layer = 1;
+	if (dir > 0)
+		layer = 0;
+	const float height = LayerHeight(layer);
 
 	// バーの大きさ。幅 = レーン全体、厚み = 画像の縦横比(1440 × 128)を保つ
 	const float barW = m_Layout.laneWidth * LANE_COUNT;
 	const float barD = barW * (128.0f / 1440.0f);
 
 	// 矢印の真ん中の高さ。上向きはバーの上に立てる、下向きはバーの下にぶら下げる
-	const float arrowY = (dir > 0) ? height + ARROW_GAP + ARROW_SIZE * 0.5f : height - ARROW_GAP - ARROW_SIZE * 0.5f;
+	float arrowY = height - ARROW_GAP - ARROW_SIZE * 0.5f;
+	if (dir > 0)
+		arrowY = height + ARROW_GAP + ARROW_SIZE * 0.5f;
 
 	// この向きで使う画像
-	ID3D11ShaderResourceView *barTex = (dir > 0) ? m_UpBarTex : m_DownBarTex;
-	ID3D11ShaderResourceView *arrowTex = (dir > 0) ? m_UpArrowTex : m_DownArrowTex;
+	ID3D11ShaderResourceView *barTex = m_DownBarTex;
+	ID3D11ShaderResourceView *arrowTex = m_DownArrowTex;
+	if (dir > 0)
+	{
+		barTex = m_UpBarTex;
+		arrowTex = m_UpArrowTex;
+	}
 
 	for (const WheelData &n : m_Notes)
 	{
@@ -235,7 +247,9 @@ void WheelNote::Load(const Chart &chart)
 
 		WheelData data;
 		data.time = chart.TickToSec(n.tick);
-		data.dir = (n.dir > 0) ? 1 : -1; // 2 や -3 と書かれていても 1 / -1 にそろえる
+		data.dir = -1; // 2 や -3 と書かれていても 1 / -1 にそろえる
+		if (n.dir > 0)
+			data.dir = 1;
 		m_Notes.push_back(data);
 	}
 }
@@ -243,5 +257,9 @@ void WheelNote::Load(const Chart &chart)
 void WheelNote::Reset(double startSec)
 {
 	for (WheelData &n : m_Notes)
-		n.judge = (n.time < startSec) ? Judge::Skip : Judge::None; // 途中から再生なら、前のノーツは飛ばす
+	{
+		n.judge = Judge::None;
+		if (n.time < startSec)
+			n.judge = Judge::Skip; // 途中から再生なら、前のノーツは飛ばす
+	}
 }

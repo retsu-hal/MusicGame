@@ -102,7 +102,10 @@ bool NoteManager::LoadChart(const std::string &path)
 	}
 
 	// 終了時刻:最後のノーツ + 少し。ノーツがなければ曲の長さ
-	m_EndTime = (lastTime > 0.0) ? lastTime + END_WAIT : m_Music->GetLength();
+	if (lastTime > 0.0)
+		m_EndTime = lastTime + END_WAIT;
+	else
+		m_EndTime = m_Music->GetLength();
 	return true;
 }
 
@@ -164,7 +167,9 @@ void NoteManager::SeekTo(double sec)
 
 double NoteManager::GetLength() const
 {
-	return m_Music ? m_Music->GetLength() : 0.0;
+	if (!m_Music)
+		return 0.0;
+	return m_Music->GetLength();
 }
 
 void NoteManager::OnJudge(Judge judge, int lane, double diff, int width)
@@ -228,5 +233,7 @@ float NoteManager::GetFlickMove() const
 // 振り始めの位置 = いちばん古い記録の、動く前の位置。記録がなければ今の位置
 float NoteManager::GetFlickStartX() const
 {
-	return m_MouseLog.empty() ? m_CursorX : m_MouseLog.front().startX;
+	if (m_MouseLog.empty())
+		return m_CursorX;
+	return m_MouseLog.front().startX;
 }

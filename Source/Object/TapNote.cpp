@@ -146,7 +146,7 @@ void TapNote::Draw()
 
 		// レーンの真ん中(レーン全体の真ん中が x = 0)、段の高さ、奥行き z
 		float x = (n.lane + 0.5f - LANE_COUNT * 0.5f) * m_Layout.laneWidth;
-		float y = (n.layer == 1) ? UPPER_HEIGHT : 0.0f;
+		float y = LayerHeight(n.layer);
 
 		// マトリックス設定
 		XMMATRIX WorldMatrix, ScaleMatrix, RotMatrix, TransMatrix;
@@ -161,7 +161,9 @@ void TapNote::Draw()
 		Renderer::GetDeviceContext()->PSSetShaderResources(0, 1, &m_TapTexture[n.layer]);
 
 		// いない段のノーツは薄く(いる段 1.0、いない段 0.35)
-		float here = (n.layer == 1) ? layer : 0.35f;
+		float here = 0.35f;
+		if (n.layer == 1)
+			here = (float)layer;
 		float alpha = fade * (0.35f + 0.65f * here);
 
 		// マテリアル設定(段ごとの色)
@@ -196,7 +198,11 @@ void TapNote::Load(const Chart &chart)
 void TapNote::Reset(double startSec)
 {
 	for (TapData &n : m_Notes)
-		n.judge = (n.time < startSec) ? Judge::Skip : Judge::None; // 途中から再生なら、前のノーツは飛ばす
+	{
+		n.judge = Judge::None;
+		if (n.time < startSec)
+			n.judge = Judge::Skip; // 途中から再生なら、前のノーツは飛ばす
+	}
 }
 
 void TapNote::JudgeLane(int lane, int layer, double hitTime)
