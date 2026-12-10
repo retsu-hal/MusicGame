@@ -37,6 +37,9 @@
     <Filter Include="Object\Effect">
       <UniqueIdentifier>{093d0756-d338-481d-8c4c-94afe2749043}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Animation">
+      <UniqueIdentifier>{682de810-1171-41d6-84a4-8134d6cb5376}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Rhythm\Chart.cpp">
@@ -173,6 +176,9 @@
     </ClCompile>
     <ClCompile Include="Source\Core\TextureManager.cpp">
       <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Animation\TimeLine.cpp">
+      <Filter>Animation</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -335,6 +341,13 @@
     <ClInclude Include="Source\Core\TextureManager.h">
       <Filter>Core</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Animation\Easing.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Animation\TimeLine.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Animation\Spring.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shader\common.hlsl">

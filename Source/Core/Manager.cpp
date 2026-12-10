@@ -389,5 +389,55 @@ void Manager::DrawDebugWindow()
 		}
 	}
 
+	//---------------- タイトル（タイトル画面だけ） ----------------
+	// 今のシーンが TitleScene のときだけ、ポインタが返ってくる(違うシーンなら nullptr)
+	TitleScene* title = dynamic_cast<TitleScene*>(m_Scene);
+	if (title && ImGui::CollapsingHeader("タイトル", ImGuiTreeNodeFlags_DefaultOpen))
+	{
+		TitleParam& p = title->GetParam();
+
+		ImGui::DragFloat("X##title", &p.x, 1.0f, 0.0f, 1920.0f, "%.0f");
+		ImGui::DragFloat("Y##title", &p.y, 1.0f, 0.0f, 1080.0f, "%.0f");
+
+		ImGui::Separator();
+		ImGui::Text("ばね");
+		ImGui::SliderFloat("ばね係数", &p.k, 10.0f, 1000.0f, "%.0f");
+		ImGui::SliderFloat("減衰係数", &p.att, 0.0f, 40.0f, "%.1f");
+		ImGui::SliderFloat("重力", &p.gravity, 0.0f, 3000.0f, "%.0f");
+		ImGui::SliderFloat("落とす高さ", &p.drop, -1200.0f, 0.0f, "%.0f");
+
+		ImGui::Separator();
+		ImGui::Text("定期的に跳ねる");
+		ImGui::SliderFloat("間隔(秒)", &p.kickInterval, 0.2f, 5.0f, "%.2f");
+		ImGui::SliderFloat("1文字のずれ(秒)", &p.kickDelay, 0.01f, 0.2f, "%.3f");
+		ImGui::SliderFloat("蹴る速さ", &p.kickPower, 0.0f, 1500.0f, "%.0f");
+		ImGui::SliderFloat("膨らみ", &p.kickScale, 0.0f, 3.0f, "%.2f");
+
+		if (ImGui::Button("もう一回落とす"))
+		{
+			title->DropLetters();
+		}
+		ImGui::SameLine();
+		if (ImGui::Button("初期値に戻す##title"))
+		{
+			p = TitleParam();
+		}
+
+		// 今の値を TitleParam の初期値の形でコピー。TitleScene.h に貼れば固定できる
+		ImGui::SameLine();
+		if (ImGui::Button("コードとしてコピー##title"))
+		{
+			char buf[512];
+			snprintf(buf, sizeof(buf),
+				"\tfloat x = %.1ff;\n\tfloat y = %.1ff;\n\tfloat drop = %.1ff;\n"
+				"\tfloat k = %.1ff;\n\tfloat att = %.2ff;\n\tfloat gravity = %.1ff;\n"
+				"\tfloat kickInterval = %.2ff;\n\tfloat kickDelay = %.3ff;\n"
+				"\tfloat kickPower = %.1ff;\n\tfloat kickScale = %.2ff;\n",
+				p.x, p.y, p.drop, p.k, p.att, p.gravity,
+				p.kickInterval, p.kickDelay, p.kickPower, p.kickScale);
+			ImGui::SetClipboardText(buf);
+		}
+	}
+
 	ImGui::End();
 }
