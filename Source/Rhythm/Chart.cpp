@@ -21,7 +21,9 @@ double Chart::TickToSec(int tick) const
 		const TempoEvent& cur = tempos[i];
 
 		// この区間の終わり（次の BPM 変化点。なければ無限）
-		int endTick = (i + 1 < tempos.size()) ? tempos[i + 1].tick : INT_MAX;
+		int endTick = INT_MAX;
+		if (i + 1 < tempos.size())
+			endTick = tempos[i + 1].tick;
 
 		// 1 tick が何秒か = (60 / bpm) / 480
 		double secPerTick = 60.0 / cur.bpm / TICKS_PER_BEAT;

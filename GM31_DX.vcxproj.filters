@@ -37,6 +37,9 @@
     <Filter Include="Object\Effect">
       <UniqueIdentifier>{093d0756-d338-481d-8c4c-94afe2749043}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Animation">
+      <UniqueIdentifier>{682de810-1171-41d6-84a4-8134d6cb5376}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Rhythm\Chart.cpp">
@@ -102,6 +105,9 @@
     <ClCompile Include="Source\Object\Lane.cpp">
       <Filter>Object</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Object\BeatLine.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
     <ClCompile Include="Source\Object\Camera.cpp">
       <Filter>Object</Filter>
     </ClCompile>
@@ -135,22 +141,19 @@
     <ClCompile Include="Source\Object\TutorialWindow.cpp">
       <Filter>Object</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\ArcNote.cpp">
+    <ClCompile Include="Source\Object\Note\ArcNote.cpp">
       <Filter>Object\Note</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\LongNote.cpp">
+    <ClCompile Include="Source\Object\Note\LongNote.cpp">
       <Filter>Object\Note</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\TapNote.cpp">
+    <ClCompile Include="Source\Object\Note\TapNote.cpp">
       <Filter>Object\Note</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\WheelNote.cpp">
+    <ClCompile Include="Source\Object\Note\WheelNote.cpp">
       <Filter>Object\Note</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\NoteManager.cpp">
-      <Filter>Object\Note</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Object\FlickNote.cpp">
+    <ClCompile Include="Source\Object\Note\FlickNote.cpp">
       <Filter>Object\Note</Filter>
     </ClCompile>
     <ClCompile Include="Source\Object\SongPanel.cpp">
@@ -170,6 +173,27 @@
     </ClCompile>
     <ClCompile Include="Source\Core\TextureManager.cpp">
       <Filter>Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Animation\TimeLine.cpp">
+      <Filter>Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Note\NoteManager.cpp">
+      <Filter>Object\Note</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\TitleRing.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\TitleMusicWave.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\TitleShard.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\TitleSpark.cpp">
+      <Filter>Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\TitleRay.cpp">
+      <Filter>Object</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -200,7 +224,7 @@
     <ClInclude Include="Source\Core\Renderer.h">
       <Filter>Core</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Core\Scene.h">
+    <ClInclude Include="Source\Scene\Scene.h">
       <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Source\Core\ShaderManager.h">
@@ -254,6 +278,9 @@
     <ClInclude Include="Source\Object\Lane.h">
       <Filter>Object</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Object\BeatLine.h">
+      <Filter>Object</Filter>
+    </ClInclude>
     <ClInclude Include="Source\Object\Camera.h">
       <Filter>Object</Filter>
     </ClInclude>
@@ -290,25 +317,22 @@
     <ClInclude Include="Source\Object\TutorialWindow.h">
       <Filter>Object</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\ArcNote.h">
+    <ClInclude Include="Source\Object\Note\ArcNote.h">
       <Filter>Object\Note</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\LongNote.h">
+    <ClInclude Include="Source\Object\Note\LongNote.h">
       <Filter>Object\Note</Filter>
     </ClInclude>
     <ClInclude Include="Source\Object\NoteBase.h">
       <Filter>Object\Note</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\TapNote.h">
+    <ClInclude Include="Source\Object\Note\TapNote.h">
       <Filter>Object\Note</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\WheelNote.h">
+    <ClInclude Include="Source\Object\Note\WheelNote.h">
       <Filter>Object\Note</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\NoteManager.h">
-      <Filter>Object\Note</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Object\FlickNote.h">
+    <ClInclude Include="Source\Object\Note\FlickNote.h">
       <Filter>Object\Note</Filter>
     </ClInclude>
     <ClInclude Include="Source\Object\SongPanel.h">
@@ -328,6 +352,33 @@
     </ClInclude>
     <ClInclude Include="Source\Core\TextureManager.h">
       <Filter>Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Animation\Easing.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Animation\TimeLine.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Note\NoteManager.h">
+      <Filter>Object\Note</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\TitleRing.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\TitleMusicWave.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Animation\Spring.h">
+      <Filter>Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\TitleShard.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\TitleSpark.h">
+      <Filter>Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\TitleRay.h">
+      <Filter>Object</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -350,6 +401,18 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="shader\LaneLinePS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="shader\LaneFloorPS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="shader\TitleRingPS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="shader\TitleShardPS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="shader\TitleSparkPS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>

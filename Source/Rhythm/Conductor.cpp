@@ -67,7 +67,9 @@ void Conductor::ReStart()
 
 double Conductor::GetRawAudioTime()
 {
-	return m_Audio ? m_Audio->GetPlaybackTime() : 0.0;
+	if (!m_Audio)
+		return 0.0;
+	return m_Audio->GetPlaybackTime();
 }
 
 double Conductor::CounterToSongTime(long long counter)

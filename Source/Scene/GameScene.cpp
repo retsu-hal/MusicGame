@@ -20,6 +20,7 @@
 #include "Camera.h"
 #include "Polygon2D.h"
 #include "Lane.h"
+#include "BeatLine.h"
 #include "Conductor.h"
 #include "Effect.h"
 #include "JudgeLine.h"
@@ -49,8 +50,8 @@ void GameScene::Init()
 
 	// カメラ
 	CAMERA* camera = Manager::AddGameObject<CAMERA>();
-	camera->SetPosition(Vector3(0.0f, 805.0f, -CAMERA_DIST));   // 判定ラインの手前
-	camera->SetTarget(Vector3(0.0f, 805.0f, 0.0f));                     // 床と平行に、真っすぐ奥
+	camera->SetPosition(Vector3(0.0f, 1010.0f, -CAMERA_DIST));   // 判定ラインの手前
+	camera->SetTarget(Vector3(0.0f, 1010.0f, 0.0f));                     // 床と平行に、真っすぐ奥
 	camera->SetFocalLength(CAMERA_DIST);
 	camera->SetLensCenter(SCREEN_WIDTH * 0.5f, HORIZON_Y);    // 地平線が y = 90 に来る
 
@@ -58,6 +59,7 @@ void GameScene::Init()
 	Manager::AddGameObject<TriEffect>();
 
 	m_Lane = Manager::AddGameObject<Lane>();
+	Manager::AddGameObject<BeatLine>();	// Lane の直後に足す(同じレイヤーは足した順に描かれる)
 	m_JudgeLine = Manager::AddGameObject<JudgeLine>();
 	m_Score = Manager::AddGameObject<Score>();
 
@@ -75,7 +77,7 @@ void GameScene::Init()
 	bool loaded = m_NoteManager->LoadChart(GameSession::chartPath);
 
 	m_Pause.Init();
-	m_TutorialWindow.Init();		// ポーズの後に足す(どっちもレイヤー3。同時には開かないので順番は気にしなくていい)
+	m_TutorialWindow.Init();		// ポーズの後に足す
 
 	if (loaded)
 	{

@@ -32,7 +32,6 @@ public:
 		DP_RESOLUTION,
 		DP_V_SYNC,
 		DP_BG_BRIGHTNESS,
-		DP_SHOW_FPS,
 	};
 
 	static const int ROW_MAX = 6;					// 1つのタブに並ぶ項目の最大数(GAMEPLAY と DISPLAY が5つ)
@@ -63,8 +62,6 @@ public:
 
 	class Polygon2D* m_ScreenWindow;							//  SCREEN MODE の「WINDOW」
 	class Polygon2D* m_ScreenFull;								//  SCREEN MODE の「FULLSCREEN」
-	class Polygon2D* m_FpsOn;									// SHOW FPS の「ON」
-	class Polygon2D* m_FpsOff;									//  SHOW FPS の「OFF」
 	bool m_ShownFullscreen;										// 今の表示がフルスクリーンのつもりで描いているか(F11 との食い違いに気づくため)
 
 

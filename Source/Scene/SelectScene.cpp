@@ -184,7 +184,9 @@ void SelectScene::Init()
 		m_SongTitle.push_back(title);
 
 		Polygon2D* artist = Manager::AddGameObject<Polygon2D>();
-		const WCHAR* artistFile = song.artistImage.empty() ? EMPTY_IMAGE : song.artistImage.c_str();
+		const WCHAR* artistFile = EMPTY_IMAGE;
+		if (!song.artistImage.empty())
+			artistFile = song.artistImage.c_str();
 		artist->Init(LIST_X, LIST_ARTIST_Y, song.artistWidth, song.artistHeight, artistFile);
 		m_SongArtist.push_back(artist);
 	}
@@ -205,7 +207,9 @@ void SelectScene::Init()
 		m_InfoTitle.push_back(title);
 
 		Polygon2D* artist = Manager::AddGameObject<Polygon2D>();
-		const WCHAR* artistFile = song.artistImage.empty() ? EMPTY_IMAGE : song.artistImage.c_str();
+		const WCHAR* artistFile = EMPTY_IMAGE;
+		if (!song.artistImage.empty())
+			artistFile = song.artistImage.c_str();
 		artist->Init(INFO_X, INFO_ARTIST_Y, song.artistWidth * INFO_SCALE, song.artistHeight * INFO_SCALE, artistFile);
 		artist->SetColor(COLOR_NORMAL);
 		m_InfoArtist.push_back(artist);
@@ -354,7 +358,10 @@ void SelectScene::Update()
 	//フェード
 	m_FadeTime += Manager::GetDeltaTime();
 	float t = std::min(m_FadeTime / FADE_TIME, 1.0f);
-	m_Fade->SetAlpha(m_IsLeaving ? t : 1.0f - t);
+	if (m_IsLeaving)
+		m_Fade->SetAlpha(t);
+	else
+		m_Fade->SetAlpha(1.0f - t);
 
 	if (m_IsLeaving)
 	{
@@ -389,7 +396,9 @@ void SelectScene::Update()
 	int wheel = Input::GetMouseWheel();
 	if (wheel != 0 && songNum > 1)
 	{
-		int dir = (wheel > 0) ? -1 : 1;					// 奥に回すと上の曲、手前に回すと下の曲
+		int dir = 1;					// 奥に回すと上の曲、手前に回すと下の曲
+		if (wheel > 0)
+			dir = -1;
 		m_Select = (m_Select + dir + songNum) % songNum;	// 0 の上は最後の曲、最後の下は 0
 		UpdateListLook();
 		PlayPreview();
@@ -430,7 +439,10 @@ void SelectScene::Update()
 
 	//歯車(乗っている間は明るくする)
 	bool onGear = HitGear(mouseX, mouseY);
-	m_Gear->SetColor(onGear ? COLOR_SELECTED : COLOR_NORMAL);
+	if (onGear)
+		m_Gear->SetColor(COLOR_SELECTED);
+	else
+		m_Gear->SetColor(COLOR_NORMAL);
 
 	//左クリック
 	if (Input::GetMouseTrigger(Input::MOUSE_LEFT))
@@ -505,8 +517,16 @@ void SelectScene::StartGame()
 //==============================================================================
 void SelectScene::SetEscGuide(bool cancel)
 {
-	m_GuideEscExit->SetAlpha(cancel ? 0.0f : 1.0f);
-	m_GuideEscCancel->SetAlpha(cancel ? 1.0f : 0.0f);
+	if (cancel)
+	{
+		m_GuideEscExit->SetAlpha(0.0f);
+		m_GuideEscCancel->SetAlpha(1.0f);
+	}
+	else
+	{
+		m_GuideEscExit->SetAlpha(1.0f);
+		m_GuideEscCancel->SetAlpha(0.0f);
+	}
 }
 
 //==============================================================================
@@ -545,9 +565,14 @@ void SelectScene::UpdateListLook()
 		m_SongArtist[i]->SetPosition(offset);
 
 		//色(見せない行は透明にする)
-		XMFLOAT4 titleColor = selected ? COLOR_SELECTED : COLOR_NORMAL;
+		XMFLOAT4 titleColor = COLOR_NORMAL;
 		XMFLOAT4 artistColor = COLOR_NORMAL;
-		artistColor.w = selected ? 1.0f : 0.5f;			// 選んでいない曲のアーティスト名はもっと控えめに
+		artistColor.w = 0.5f;			// 選んでいない曲のアーティスト名はもっと控えめに
+		if (selected)
+		{
+			titleColor = COLOR_SELECTED;
+			artistColor.w = 1.0f;
+		}
 
 		if (!show)
 		{
@@ -559,7 +584,9 @@ void SelectScene::UpdateListLook()
 		m_SongArtist[i]->SetColor(artistColor);
 
 		//ジャケットと右の曲の情報は、選択中の曲だけ見せる
-		float infoAlpha = selected ? 1.0f : 0.0f;
+		float infoAlpha = 0.0f;
+		if (selected)
+			infoAlpha = 1.0f;
 		m_Jacket[i]->SetAlpha(infoAlpha);
 		m_InfoTitle[i]->SetAlpha(infoAlpha);
 		m_InfoArtist[i]->SetAlpha(infoAlpha);
@@ -676,7 +703,9 @@ void SelectScene::SetNumberText(Polygon2D* chars[], const char* text, float left
 
 		char  c = text[i];
 		int   cell = AtlasCell(c);
-		float step = (c == '.' || c == ':') ? NARROW_STEP : DIGIT_STEP;	// 「.」「:」だけ細い
+		float step = DIGIT_STEP;
+		if (c == '.' || c == ':')
+			step = NARROW_STEP;	// 「.」「:」だけ細い
 
 		float centerX = x + step * 0.5f;	// この文字の真ん中
 
@@ -696,20 +725,39 @@ void SelectScene::UpdateDifficultyLook()
 	bool tutorial = IsTutorial();
 
 	//チュートリアルなら PLAY だけ、そうでなければ難易度だけを見せる
-	m_DiffLabel->SetAlpha(tutorial ? 0.0f : 1.0f);
-	m_PlayFrame->SetAlpha(tutorial ? 1.0f : 0.0f);
-	m_PlayText->SetAlpha(tutorial ? 1.0f : 0.0f);
+	if (tutorial)
+	{
+		m_DiffLabel->SetAlpha(0.0f);
+		m_PlayFrame->SetAlpha(1.0f);
+		m_PlayText->SetAlpha(1.0f);
+	}
+	else
+	{
+		m_DiffLabel->SetAlpha(1.0f);
+		m_PlayFrame->SetAlpha(0.0f);
+		m_PlayText->SetAlpha(0.0f);
+	}
 
 	for (int d = 0; d < DIFFICULTY_MAX; d++)
 	{
 		bool selected = (d == m_Difficulty);
 
-		m_DiffNormal[d]->SetAlpha((tutorial || selected) ? 0.0f : 1.0f);
-		m_DiffSelected[d]->SetAlpha((!tutorial && selected) ? 1.0f : 0.0f);
+		float normalA = 1.0f;
+		float selectedA = 0.0f;
+		if (tutorial || selected)
+			normalA = 0.0f;
+		if (!tutorial && selected)
+			selectedA = 1.0f;
+		m_DiffNormal[d]->SetAlpha(normalA);
+		m_DiffSelected[d]->SetAlpha(selectedA);
 
 		//SetColor はアルファも上書きするので、色の w で隠す
-		XMFLOAT4 color = selected ? COLOR_SELECTED : COLOR_NORMAL;
-		color.w = tutorial ? 0.0f : 1.0f;
+		XMFLOAT4 color = COLOR_NORMAL;
+		if (selected)
+			color = COLOR_SELECTED;
+		color.w = 1.0f;
+		if (tutorial)
+			color.w = 0.0f;
 		m_DiffText[d]->SetColor(color);
 	}
 }
@@ -840,7 +888,9 @@ bool SelectScene::IsTutorial() const
 //==============================================================================
 int SelectScene::GetPlayDifficulty() const
 {
-	return IsTutorial() ? DIFFICULTY_EASY : m_Difficulty;
+	if (IsTutorial())
+		return DIFFICULTY_EASY;
+	return m_Difficulty;
 }
 
 //==============================================================================

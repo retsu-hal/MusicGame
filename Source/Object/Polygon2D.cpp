@@ -64,8 +64,8 @@ void Polygon2D::Draw()
 	Renderer::SetWorldViewProjection2D();
 
 	XMMATRIX WorldMatrix,ScaleMatrix,RotMatrix,TransMatrix;
-	ScaleMatrix = XMMatrixScaling(1.0f, 1.0f, 1.0f);								//拡大縮小
-	RotMatrix = XMMatrixRotationRollPitchYaw(0.0f, 0.0f, 0.0f);		//回転
+	ScaleMatrix = XMMatrixScaling(m_Scale.x, m_Scale.y, m_Scale.z);								//拡大縮小
+	RotMatrix = XMMatrixRotationRollPitchYaw(m_Rotation.x, m_Rotation.y, m_Rotation.z);		//回転
 	TransMatrix = XMMatrixTranslation(m_Position.x, m_Position.y, m_Position.z);						//平行移動
 	WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
 

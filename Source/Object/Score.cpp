@@ -93,7 +93,7 @@ void Score::Init()
 
 	//テクスチャ読み込み
 	m_Texture = TextureManager::Load(L"asset\\texture\\00_Common\\number_atlas_512.png");
-	m_FrameTex = TextureManager::Load(L"asset\\texture\\02_Play\\icon\\panel_frame.png");
+	m_FrameTex = TextureManager::Load(L"asset\\texture\\02_Play\\icon\\panel_frame_524x140.png");	// PANEL_W x PANEL_H ぴったりの大きさ(引き伸ばすと粗くなるので)
 	m_LabelTex = TextureManager::Load(L"asset\\texture\\02_Play\\text\\label_achievement.png");
 }
 
@@ -117,7 +117,9 @@ void Score::Update()
 	{
 
 		int diff = m_TargetScore - m_Score;
-		int step = (diff / 10 > 1) ? diff / 10 : 1;
+		int step = 1;
+		if (diff / 10 > 1)
+			step = diff / 10;
 
 			m_Score += step;
 			if (m_Score > m_TargetScore) m_Score = m_TargetScore;
@@ -194,7 +196,9 @@ void Score::Draw()
 	for (int i = 0; i < length; i++)
 	{
 		int   num = cell[i];
-		float step = (num == 10) ? NARROW_STEP : DIGIT_STEP;   // 「.」だけ細い
+		float step = DIGIT_STEP;
+		if (num == 10)
+			step = NARROW_STEP;   // 「.」だけ細い
 		x -= step;                                             // この文字の送り幅の左端
 
 		// 送り幅の真ん中に、1マス分の四角形を置く

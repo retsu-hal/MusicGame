@@ -176,9 +176,18 @@ void ExitDialog::UpdateLook()
 	for (int i = 0; i < BUTTON_MAX; i++)
 	{
 		bool selected = (i == m_Select);
-		m_BtnSelected[i]->SetAlpha(selected ? 1.0f : 0.0f);	// 選んでいる枠だけ見せる
-		m_BtnNormal[i]->SetAlpha(selected ? 0.0f : 1.0f);
-		m_BtnText[i]->SetColor(selected ? COLOR_SELECTED : COLOR_NORMAL);
+		if (selected)
+		{
+			m_BtnSelected[i]->SetAlpha(1.0f);	// 選んでいる枠だけ見せる
+			m_BtnNormal[i]->SetAlpha(0.0f);
+			m_BtnText[i]->SetColor(COLOR_SELECTED);
+		}
+		else
+		{
+			m_BtnSelected[i]->SetAlpha(0.0f);
+			m_BtnNormal[i]->SetAlpha(1.0f);
+			m_BtnText[i]->SetColor(COLOR_NORMAL);
+		}
 	}
 }
 

@@ -24,6 +24,7 @@ public:
 	void Uninit() override;
 	void Update() override;
 	void Draw() override;
+	void DebugDraw() override;	// F1 のデバッグ画面の「カメラ」欄
 
 	void    SetTarget(const Vector3& target) { m_Target = target; }
 	Vector3 GetTarget() const { return m_Target; }

@@ -183,19 +183,38 @@ void TutorialWindow::UpdateLook()
 {
 	// 今のページだけ見せる
 	for (int i = 0; i < PAGE_MAX; i++)
-		m_PageImg[i]->SetAlpha(i == m_Page ? 1.0f : 0.0f);
+	{
+		if (i == m_Page)
+			m_PageImg[i]->SetAlpha(1.0f);
+		else
+			m_PageImg[i]->SetAlpha(0.0f);
+	}
 
 	// 端のページでは、その先の矢印を消す
-	m_ArrowL->SetAlpha(m_Page > 0 ? 1.0f : 0.0f);
-	m_ArrowR->SetAlpha(m_Page < PAGE_MAX - 1 ? 1.0f : 0.0f);
+	float arrowLA = 0.0f;
+	float arrowRA = 0.0f;
+	if (m_Page > 0)
+		arrowLA = 1.0f;
+	if (m_Page < PAGE_MAX - 1)
+		arrowRA = 1.0f;
+	m_ArrowL->SetAlpha(arrowLA);
+	m_ArrowR->SetAlpha(arrowRA);
 
 	// 光る点を今のページの位置へ(Init で置いた 1ページ目からのずらし量)
 	m_DotOn->SetPosition(Vector3(DOT_PITCH * m_Page, 0.0f, 0.0f));
 	m_DotOn->SetAlpha(1.0f);
 
 	// ボタンの板はどっちか1枚
-	m_BtnNormal->SetAlpha(m_HoverClose ? 0.0f : 1.0f);
-	m_BtnHover->SetAlpha(m_HoverClose ? 1.0f : 0.0f);
+	if (m_HoverClose)
+	{
+		m_BtnNormal->SetAlpha(0.0f);
+		m_BtnHover->SetAlpha(1.0f);
+	}
+	else
+	{
+		m_BtnNormal->SetAlpha(1.0f);
+		m_BtnHover->SetAlpha(0.0f);
+	}
 }
 
 bool TutorialWindow::Hit(int x, int y, float left, float top, float width, float height)

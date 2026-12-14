@@ -51,6 +51,8 @@ public:
 
 	double TickToSec(int tick) const;  // tick → 秒
 	double SecToTick(double sec) const;// 秒 → tick（小数あり。ノーツ移動用）
+	double BeatToSec(int beat) const { return TickToSec(beat * TICKS_PER_BEAT); }  // 何拍目 → 秒
+	double SecToBeat(double sec) const { return SecToTick(sec) / TICKS_PER_BEAT; } // 秒 → 何拍目（小数あり）
 
 	bool Save(const std::string& path) const;
 	bool Load(const std::string& path);
