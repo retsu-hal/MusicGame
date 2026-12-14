@@ -77,7 +77,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Note;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -100,7 +100,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Note;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -121,7 +121,7 @@
       <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Note;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -145,7 +145,7 @@
       <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Note;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -162,25 +162,30 @@
   <ItemGroup>
     <ClCompile Include="Source\Animation\TimeLine.cpp" />
     <ClCompile Include="Source\Core\TextureManager.cpp" />
+    <ClCompile Include="Source\Object\Note\NoteManager.cpp" />
+    <ClCompile Include="Source\Object\TitleMusicWave.cpp" />
+    <ClCompile Include="Source\Object\TitleRay.cpp" />
+    <ClCompile Include="Source\Object\TitleRing.cpp" />
+    <ClCompile Include="Source\Object\TitleShard.cpp" />
+    <ClCompile Include="Source\Object\TitleSpark.cpp" />
     <ClCompile Include="Source\Scene\LoadingScene.cpp" />
     <ClCompile Include="Source\Effect\ShardEffect.cpp" />
     <ClCompile Include="Source\Effect\TriEffect.cpp" />
-    <ClCompile Include="Source\Object\ArcNote.cpp" />
+    <ClCompile Include="Source\Object\Note\ArcNote.cpp" />
     <ClCompile Include="Source\Effect\Effect.cpp" />
-    <ClCompile Include="Source\Object\FlickNote.cpp" />
+    <ClCompile Include="Source\Object\Note\FlickNote.cpp" />
     <ClCompile Include="Source\Object\JudgeLine.cpp" />
-    <ClCompile Include="Source\Object\LongNote.cpp" />
+    <ClCompile Include="Source\Object\Note\LongNote.cpp" />
     <ClCompile Include="Source\Object\Combo.cpp" />
     <ClCompile Include="Source\Object\Camera.cpp" />
     <ClCompile Include="Source\Object\ExitDialog.cpp" />
-    <ClCompile Include="Source\Object\NoteManager.cpp" />
     <ClCompile Include="Source\Object\Lane.cpp" />
     <ClCompile Include="Source\Object\BeatLine.cpp" />
     <ClCompile Include="Source\Object\Pause.cpp" />
     <ClCompile Include="Source\Object\SongPanel.cpp" />
-    <ClCompile Include="Source\Object\TapNote.cpp" />
+    <ClCompile Include="Source\Object\Note\TapNote.cpp" />
     <ClCompile Include="Source\Object\Polygon2D.cpp" />
-    <ClCompile Include="Source\Object\WheelNote.cpp" />
+    <ClCompile Include="Source\Object\Note\WheelNote.cpp" />
     <ClCompile Include="Source\Rhythm\Chart.cpp" />
     <ClCompile Include="Source\Rhythm\Settings.cpp" />
     <ClCompile Include="Source\Rhythm\Conductor.cpp" />
@@ -212,26 +217,31 @@
     <ClInclude Include="Source\Animation\Spring.h" />
     <ClInclude Include="Source\Animation\TimeLine.h" />
     <ClInclude Include="Source\Core\TextureManager.h" />
+    <ClInclude Include="Source\Object\Note\NoteManager.h" />
+    <ClInclude Include="Source\Object\TitleMusicWave.h" />
+    <ClInclude Include="Source\Object\TitleRay.h" />
+    <ClInclude Include="Source\Object\TitleRing.h" />
+    <ClInclude Include="Source\Object\TitleShard.h" />
+    <ClInclude Include="Source\Object\TitleSpark.h" />
     <ClInclude Include="Source\Scene\LoadingScene.h" />
     <ClInclude Include="Source\Effect\ShardEffect.h" />
     <ClInclude Include="Source\Effect\TriEffect.h" />
-    <ClInclude Include="Source\Object\ArcNote.h" />
+    <ClInclude Include="Source\Object\Note\ArcNote.h" />
     <ClInclude Include="Source\Effect\Effect.h" />
-    <ClInclude Include="Source\Object\FlickNote.h" />
+    <ClInclude Include="Source\Object\Note\FlickNote.h" />
     <ClInclude Include="Source\Object\JudgeLine.h" />
-    <ClInclude Include="Source\Object\LongNote.h" />
+    <ClInclude Include="Source\Object\Note\LongNote.h" />
     <ClInclude Include="Source\Object\NoteBase.h" />
     <ClInclude Include="Source\Object\Combo.h" />
     <ClInclude Include="Source\Object\Camera.h" />
     <ClInclude Include="Source\Object\ExitDialog.h" />
-    <ClInclude Include="Source\Object\NoteManager.h" />
     <ClInclude Include="Source\Object\Lane.h" />
     <ClInclude Include="Source\Object\BeatLine.h" />
     <ClInclude Include="Source\Object\Pause.h" />
     <ClInclude Include="Source\Object\SongPanel.h" />
-    <ClInclude Include="Source\Object\TapNote.h" />
+    <ClInclude Include="Source\Object\Note\TapNote.h" />
     <ClInclude Include="Source\Object\Polygon2D.h" />
-    <ClInclude Include="Source\Object\WheelNote.h" />
+    <ClInclude Include="Source\Object\Note\WheelNote.h" />
     <ClInclude Include="Source\Rhythm\Chart.h" />
     <ClInclude Include="Source\Rhythm\Judge.h" />
     <ClInclude Include="Source\Rhythm\Settings.h" />
@@ -243,7 +253,7 @@
     <ClInclude Include="Source\Core\Manager.h" />
     <ClInclude Include="Source\Core\Profiler.h" />
     <ClInclude Include="Source\Core\Renderer.h" />
-    <ClInclude Include="Source\Core\Scene.h" />
+    <ClInclude Include="Source\Scene\Scene.h" />
     <ClInclude Include="Source\Core\ShaderManager.h" />
     <ClInclude Include="Source\Core\Vector3.h" />
     <ClInclude Include="Source\Component\Audio.h" />
@@ -341,6 +351,48 @@
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="shader\TitleRingPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">shader\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="shader\TitleShardPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">shader\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="shader\TitleSparkPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">shader\%(Filename).cso</ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="shader\unlitTexturePS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>

@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include "Scene.h"
-#include <vector>
 #include "ExitDialog.h"
 #include "Timeline.h"
 #include "Spring.h"
@@ -14,10 +13,10 @@ struct TitleParam
 	float k = 260.0f;				// ばね係数
 	float att = 9.0f;				// 減衰係数(小さいほどよく弾む)
 	float gravity = 980.0f;			// 重力加速度(px/秒²)
-	float kickInterval = 2.0f;		// 何秒ごとに跳ねるか
 	float kickDelay = 0.04f;		// 1文字ずつのずれ(秒)
 	float kickPower = 300.0f;		// 上に蹴る速さ(px/秒)
 	float kickScale = 0.5f;			// 蹴ったときの膨らみ
+	float kickInterval = 2.0f;		// 何秒ごとに跳ねるか
 };
 
 class TitleScene :public Scene
@@ -46,6 +45,16 @@ public:
 	class Polygon2D* m_CursorLine;			// 帯の左の水色の線
 	int m_Select;							// 選択中の項目(MENU の値)
 
+	static const int RingCount = 7;	// リングの数
+	class TitleRing* m_Ring[RingCount];				// タイトルのリング
+
+	class TitleMusicWave* m_Wave;					// タイトルの音に合わせた波の波形
+
+	class TitleShard* m_Shard;					// タイトルの破片
+
+	class TitleSpark* m_Spark;					// タイトルの破片の光
+
+	class TitleRay* m_Ray;						// タイトルの光の筋
 
 	class Polygon2D* m_Fade;				// フェード用の黒い板
 	float m_FadeTime;						// フェードが始まってからの時間(秒)
@@ -65,15 +74,16 @@ public:
 	class Polygon2D* m_GuideLine;			// キーガイドの区切り線
 	class Polygon2D* m_GuideDecide;			// キーガイド「Click 決定」
 
-	Timeline m_IntroTL;						// 出てくる演出の段取り
+	Timeline m_TimeLine;						// 出てくる演出の段取り
 	bool     m_IntroDone;					// 出てくる演出が終わったか
 
-	void UpdateIntro();						// 出てくる演出の見た目を Timeline の値に合わせる
+	void UpdateTimeline();						// 出てくる演出の見た目を Timeline の値に合わせる
 
 	void Init() override;
 	void Uninit() override;
 	void Update() override;
 	void Draw() override;
+	void DebugDraw() override;				// F1 のデバッグ画面の「タイトル」欄
 
 	void UpdateMenuLook();					// 選択に合わせて色と帯の位置を変える
 	int  HitMenu(int x, int y);				// (x, y) にある項目の番号。どれにも当たらなければ -1

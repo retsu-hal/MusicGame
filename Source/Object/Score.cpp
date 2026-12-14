@@ -93,7 +93,7 @@ void Score::Init()
 
 	//テクスチャ読み込み
 	m_Texture = TextureManager::Load(L"asset\\texture\\00_Common\\number_atlas_512.png");
-	m_FrameTex = TextureManager::Load(L"asset\\texture\\02_Play\\icon\\panel_frame.png");
+	m_FrameTex = TextureManager::Load(L"asset\\texture\\02_Play\\icon\\panel_frame_524x140.png");	// PANEL_W x PANEL_H ぴったりの大きさ(引き伸ばすと粗くなるので)
 	m_LabelTex = TextureManager::Load(L"asset\\texture\\02_Play\\text\\label_achievement.png");
 }
 

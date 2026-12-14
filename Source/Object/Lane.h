@@ -63,6 +63,7 @@ public:
 	void Uninit() override;
 	void Update() override;
 	void Draw() override;
+	void DebugDraw() override; // F1 のデバッグ画面の「レーン」「ネオン」欄
 
 	NeonParam& GetNeon() { return m_Neon; } // デバッグ画面から書き換える用
 };

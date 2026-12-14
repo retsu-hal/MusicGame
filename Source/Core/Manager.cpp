@@ -88,6 +88,7 @@ void Manager::Update()
 	Input::Update();
 	Conductor::Update();
 
+#ifdef _DEBUG	// デバッグ画面は Debug ビルドだけ(Release の提出版では出さない)
 	// F1：デバッグ画面の表示 ⇔ 非表示
 	if (Input::GetKeyTrigger(VK_F1))
 	{
@@ -108,6 +109,7 @@ void Manager::Update()
 		}
 	}
 	DrawDebugWindow();	// m_Scene->Update より前：変えた値がこのフレームの処理にすぐ効く
+#endif // _DEBUG
 
 	if (m_Scene != nullptr)
 		m_Scene->Update();
@@ -205,11 +207,11 @@ void Manager::Draw()
 //==============================================================================
 void Manager::DrawDebugWindow()
 {
-	if (!m_ShowDebug) return;
+	if (!m_ShowDebug) { return; }	// F1 で開いているときだけ
 
 	ImGui::SetNextWindowPos(ImVec2(20.0f, 20.0f), ImGuiCond_FirstUseEver);
 	ImGui::SetNextWindowSize(ImVec2(440.0f, 0.0f), ImGuiCond_FirstUseEver);
-	ImGui::Begin("デバッグ (F1)");
+	ImGui::Begin("デバック画面");
 
 	//---------------- 設定 ----------------
 	if (ImGui::CollapsingHeader("設定", ImGuiTreeNodeFlags_DefaultOpen))
@@ -250,193 +252,16 @@ void Manager::DrawDebugWindow()
 			Settings::Save();
 	}
 
-	//---------------- カメラ（プレイ画面だけ） ----------------
-	CAMERA* camera = GetGameObject<CAMERA>();
-	if (camera && ImGui::CollapsingHeader("カメラ", ImGuiTreeNodeFlags_DefaultOpen))
+	//---------------- 各シーン・オブジェクトの欄 ----------------
+	// 中身はそれぞれの DebugDraw に書いてある。書いてないクラスは親の空っぽの関数が呼ばれて何も出ない
+	if (m_Scene != nullptr)
 	{
-		Vector3 pos = camera->GetPosition();
-		Vector3 dir = camera->GetTarget() - pos;     // 位置 → 注視点
-		float dist = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-		if (dist < 0.001f) dist = 0.001f;            // 0 で割らない
-
-		// 向きから角度を出す（+ピッチ = 上向き、+ヨー = 右向き）
-		float pitch = XMConvertToDegrees(asinf(dir.y / dist));
-		float yaw = XMConvertToDegrees(atan2f(dir.x, dir.z));
-
-		// 位置：動かしても向きは変えない（注視点も一緒に動かす）
-		if (ImGui::DragFloat3("位置", &pos.x, 1.0f))
-		{
-			camera->SetPosition(pos);
-			camera->SetTarget(pos + dir);
-		}
-
-		// 角度：距離はそのまま、向きだけ変えて注視点を置き直す
-		bool angleChanged = false;
-		angleChanged |= ImGui::SliderFloat("ピッチ(上下)", &pitch, -89.0f, 89.0f, "%.1f°");
-		angleChanged |= ImGui::SliderFloat("ヨー(左右)", &yaw, -180.0f, 180.0f, "%.1f°");
-		if (angleChanged)
-		{
-			float p = XMConvertToRadians(pitch);
-			float y = XMConvertToRadians(yaw);
-			Vector3 newDir(cosf(p) * sinf(y), sinf(p), cosf(p) * cosf(y));
-			camera->SetTarget(pos + newDir * dist);
-		}
-
-		Vector3 target = camera->GetTarget();
-		ImGui::Text("注視点  %.1f, %.1f, %.1f", target.x, target.y, target.z);
-		ImGui::Text("注視点までの距離  %.1f", dist);
+		m_Scene->DebugDraw();
 	}
 
-	//---------------- 楽曲（プレイ画面だけ） ----------------
-	NoteManager* notes = GetGameObject<NoteManager>();
-	if (notes && ImGui::CollapsingHeader("楽曲", ImGuiTreeNodeFlags_DefaultOpen))
+	for (GameObject *gameObject : m_GameObjects)
 	{
-		double now = Conductor::GetSongTime();
-		double length = notes->GetLength();
-		ImGui::Text("再生位置  %.1f / %.1f 秒", now, length);
-
-		// 一時停止 / 再生。デバッグ画面で止めたときだけ、ここから再生できる
-		// (Esc のポーズメニューで止めているときは、メニュー側で再開する)
-		static bool debugPaused = false;
-		if (Conductor::IsPlaying())
-		{
-			debugPaused = false;						// ポーズメニューから再開された時のために戻す
-			if (ImGui::Button("一時停止"))
-			{
-				Conductor::Pause();
-				debugPaused = true;
-			}
-		}
-		else if (debugPaused)
-		{
-			if (ImGui::Button("再生"))
-			{
-				Conductor::ReStart();
-				debugPaused = false;
-			}
-		}
-
-		// ポーズ中に飛ぶと、ポーズメニューが出たまま曲が鳴り出すので止めておく
-		if (!Conductor::IsPlaying())
-		{
-			ImGui::TextDisabled("ポーズ中はスキップできない");
-		}
-		else
-		{
-			if (ImGui::Button("-10秒")) notes->SeekTo(now - 10.0);
-			ImGui::SameLine();
-			if (ImGui::Button("+10秒")) notes->SeekTo(now + 10.0);
-
-			// スライダーで好きな位置へ。ドラッグ中に毎フレーム飛ぶと音がブツブツになるので、離した瞬間だけ飛ぶ
-			static float seekPos = 0.0f;
-			static bool  dragging = false;
-			if (!dragging) seekPos = (float)now;	// 触ってない間は今の位置に追従
-			ImGui::SliderFloat("位置へ移動", &seekPos, 0.0f, (float)length, "%.1f 秒");
-			dragging = ImGui::IsItemActive();		// スライダーを触ってるか（次のフレーム用）
-			if (ImGui::IsItemDeactivatedAfterEdit())
-				notes->SeekTo(seekPos);
-		}
-	}
-
-	//---------------- レーン（プレイ画面だけ） ----------------
-	// Layout::laneWidth は static なので、床・ノーツ・判定ラインが全部この 1 個を見ている
-	if (GetGameObject<Lane>() && ImGui::CollapsingHeader("レーン"))
-	{
-		ImGui::SliderFloat("レーン幅(px)", &Layout::laneWidth, 80.0f, 250.0f, "%.1f");
-		if (ImGui::Button("150 に戻す"))
-			Layout::laneWidth = 150.0f;
-
-		// Lane.h の Layout にそのまま貼れる形でコピー
-		ImGui::SameLine();
-		if (ImGui::Button("コードとしてコピー##lane"))
-		{
-			char buf[128];
-			snprintf(buf, sizeof(buf),
-				"\tstatic inline float laneWidth = %.1ff; // レーン幅(全部の Layout で共通)\n",
-				Layout::laneWidth);
-			ImGui::SetClipboardText(buf);
-		}
-	}
-
-	//---------------- ネオン（プレイ画面だけ） ----------------
-	Lane* lane = GetGameObject<Lane>();
-	if (lane && ImGui::CollapsingHeader("レーンのネオン"))
-	{
-		NeonParam& n = lane->GetNeon();
-		ImGui::ColorEdit3("左の色", &n.left.x);
-		ImGui::ColorEdit3("右の色", &n.right.x);
-		ImGui::SliderFloat("にじみの幅(px)", &n.falloff, 1.0f, 40.0f, "%.1f");
-		ImGui::SliderFloat("光の強さ", &n.intensity, 0.0f, 2.0f, "%.2f");
-		ImGui::SliderFloat("芯の太さ(px)", &n.core, 0.0f, 6.0f, "%.2f");
-		if (ImGui::Button("初期値に戻す"))
-			n = NeonParam();
-
-		// 今の値を NeonParam の初期値の形でコピー。Lane.h に貼り付ければ固定できる
-		ImGui::SameLine();
-		if (ImGui::Button("コードとしてコピー"))
-		{
-			char buf[512];
-			snprintf(buf, sizeof(buf),
-				"\tXMFLOAT3 left = XMFLOAT3(%.2ff, %.2ff, %.2ff);\n"
-				"\tXMFLOAT3 right = XMFLOAT3(%.2ff, %.2ff, %.2ff);\n"
-				"\tfloat falloff = %.2ff;\n"
-				"\tfloat intensity = %.2ff;\n"
-				"\tfloat core = %.2ff;\n",
-				n.left.x, n.left.y, n.left.z,
-				n.right.x, n.right.y, n.right.z,
-				n.falloff, n.intensity, n.core);
-			ImGui::SetClipboardText(buf);
-		}
-	}
-
-	//---------------- タイトル（タイトル画面だけ） ----------------
-	// 今のシーンが TitleScene のときだけ、ポインタが返ってくる(違うシーンなら nullptr)
-	TitleScene* title = dynamic_cast<TitleScene*>(m_Scene);
-	if (title && ImGui::CollapsingHeader("タイトル", ImGuiTreeNodeFlags_DefaultOpen))
-	{
-		TitleParam& p = title->GetParam();
-
-		ImGui::DragFloat("X##title", &p.x, 1.0f, 0.0f, 1920.0f, "%.0f");
-		ImGui::DragFloat("Y##title", &p.y, 1.0f, 0.0f, 1080.0f, "%.0f");
-
-		ImGui::Separator();
-		ImGui::Text("ばね");
-		ImGui::SliderFloat("ばね係数", &p.k, 10.0f, 1000.0f, "%.0f");
-		ImGui::SliderFloat("減衰係数", &p.att, 0.0f, 40.0f, "%.1f");
-		ImGui::SliderFloat("重力", &p.gravity, 0.0f, 3000.0f, "%.0f");
-		ImGui::SliderFloat("落とす高さ", &p.drop, -1200.0f, 0.0f, "%.0f");
-
-		ImGui::Separator();
-		ImGui::Text("定期的に跳ねる");
-		ImGui::SliderFloat("間隔(秒)", &p.kickInterval, 0.2f, 5.0f, "%.2f");
-		ImGui::SliderFloat("1文字のずれ(秒)", &p.kickDelay, 0.01f, 0.2f, "%.3f");
-		ImGui::SliderFloat("蹴る速さ", &p.kickPower, 0.0f, 1500.0f, "%.0f");
-		ImGui::SliderFloat("膨らみ", &p.kickScale, 0.0f, 3.0f, "%.2f");
-
-		if (ImGui::Button("もう一回落とす"))
-		{
-			title->DropLetters();
-		}
-		ImGui::SameLine();
-		if (ImGui::Button("初期値に戻す##title"))
-		{
-			p = TitleParam();
-		}
-
-		// 今の値を TitleParam の初期値の形でコピー。TitleScene.h に貼れば固定できる
-		ImGui::SameLine();
-		if (ImGui::Button("コードとしてコピー##title"))
-		{
-			char buf[512];
-			snprintf(buf, sizeof(buf),
-				"\tfloat x = %.1ff;\n\tfloat y = %.1ff;\n\tfloat drop = %.1ff;\n"
-				"\tfloat k = %.1ff;\n\tfloat att = %.2ff;\n\tfloat gravity = %.1ff;\n"
-				"\tfloat kickInterval = %.2ff;\n\tfloat kickDelay = %.3ff;\n"
-				"\tfloat kickPower = %.1ff;\n\tfloat kickScale = %.2ff;\n",
-				p.x, p.y, p.drop, p.k, p.att, p.gravity,
-				p.kickInterval, p.kickDelay, p.kickPower, p.kickScale);
-			ImGui::SetClipboardText(buf);
-		}
+		gameObject->DebugDraw();
 	}
 
 	ImGui::End();

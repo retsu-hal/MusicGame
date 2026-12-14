@@ -114,6 +114,9 @@ void Audio::Load(const char *FileName, TYPE type)
 
 		mmioClose(hmmio, 0);
 		m_SampleRate = wfx.nSamplesPerSec;
+
+		m_Channels = wfx.nChannels;
+		m_BitsPerSample = wfx.wBitsPerSample;
 	}
 
 	// 曲は曲用、効果音は効果音用のサブミックスに流す
@@ -230,3 +233,35 @@ double Audio::GetPlaybackTime() const
 	// 開始位置 + 進んだ分 を秒に変換
 	return (m_StartSample + played) / (double)m_SampleRate;
 }
+
+//=========================================
+// 音量レベルを取得
+//=========================================
+float Audio::GetLevel(int count) const
+{
+	if (m_PlayLength == 0) return 0.0f;	// Load前なら0
+	if(m_BitsPerSample != 16) return 0.0f;	// 16bit以外は未対応
+
+	// 再生中のサンプル位置を取得
+	XAUDIO2_VOICE_STATE state;
+	m_SourceVoice->GetState(&state);
+	UINT64 played = state.SamplesPlayed - m_BaseSamples;
+	int now = (int)((m_StartSample + played)%m_PlayLength);
+
+	const short* data = (const short*)m_SoundData; //16bitなのでshortにキャスト
+	float sum = 0.0f;
+	for (int i = 0; i < count; i++)
+	{
+		int fream = now + i;		// 現在のサンプル位置からcount個分のサンプルを取得
+		if (fream < 0) { fream += m_PlayLength; }	//曲の最期から取る
+
+		float l = data[fream * m_Channels] / 32768.0f;	// 左チャンネル
+		float r = l;	// モノラルなら右も同じ値
+		if (m_Channels >= 2) { r = data[fream * m_Channels + 1] / 32768.0f; }	// ステレオなら右チャンネルの値を取得	
+
+		float mono = (l + r) * 0.5f;	// 左右の平均値を取る
+		sum += mono * mono;	// 平方値を加算
+	}
+	return sqrtf(sum / count);	// 平均平方根を返す
+}
+

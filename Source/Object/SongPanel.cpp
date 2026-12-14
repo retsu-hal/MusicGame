@@ -147,7 +147,7 @@ void SongPanel::Init()
 	m_Shader = ShaderManager::Load("shader\\unlitTextureVS.cso", "shader\\unlitTexturePS.cso");
 
 	// テクスチャ読み込み(番号は四角の番号とそろえる)
-	m_Tex[QUAD_FRAME] = TextureManager::Load(L"asset\\texture\\02_Play\\icon\\panel_frame.png");
+	m_Tex[QUAD_FRAME] = TextureManager::Load(L"asset\\texture\\02_Play\\icon\\panel_frame_420x104.png");	// PANEL_W x PANEL_H ぴったりの大きさ(引き伸ばすと粗くなるので)
 	m_Tex[QUAD_JACKET] = TextureManager::Load(song.jacket.c_str());
 	m_Tex[QUAD_TITLE] = TextureManager::Load(song.titleImage.c_str());
 	m_Tex[QUAD_DIFF_LABEL] = TextureManager::Load(L"asset\\texture\\02_Play\\text\\label_difficulty.png");
