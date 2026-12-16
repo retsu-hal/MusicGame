@@ -3,6 +3,7 @@
 #include "Chart.h"
 #include "Judge.h"
 
+#include "GameSession.h"
 #include <vector>
 #include <string>
 #include <deque>
@@ -41,6 +42,11 @@ private:
 	// 集計(リザルト用)
 	int m_Count[(int)Judge::Max] = {}; // 判定ごとの回数
 	int m_TotalJudges = 0;			   // 判定の回数の合計(達成率の分母)
+	int    m_Fast = 0;			// 早かった回数(PERFECT は数えない)
+	int    m_Slow = 0;			// 遅かった回数(PERFECT は数えない)
+	double m_OffsetSumMs = 0.0;	// ずれの合計(ms)。平均を出すのに使う
+	int    m_OffsetCount = 0;	// ずれを足した回数
+	int    m_Timing[PlayResult::TIMING_BINS] = {};	// ずれのグラフ。箱ごとの回数
 
 	// 曲の終わり
 	double m_EndTime = 0.0;

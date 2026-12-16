@@ -14,6 +14,15 @@ struct PlayResult
 	int miss       = 0;
 	int maxCombo   = 0;
 	int totalNotes = 0;
+
+	// 詳細ページ用(MISS は入らない)
+	static constexpr int    TIMING_BINS    = 27;		// ずれのグラフの箱の数(10ms ずつ、-135〜+135ms)
+	static constexpr double TIMING_BIN_MS  = 10.0;		// 箱1つの幅(ms)
+	static constexpr double TIMING_LEFT_MS = -135.0;	// 一番左の箱の左端(ms)
+	int    fast = 0;						// 早かった回数(PERFECT は数えない)
+	int    slow = 0;						// 遅かった回数(PERFECT は数えない)
+	double avgOffsetMs = 0.0;				// ずれの平均(ms)。マイナスなら早め
+	int    timing[TIMING_BINS] = {};		// ずれのグラフ。箱ごとの回数
 };
 
 // シーンをまたいで受け渡す情報（選曲 → ゲーム → リザルト）

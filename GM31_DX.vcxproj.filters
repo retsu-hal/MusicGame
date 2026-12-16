@@ -31,8 +31,23 @@
     <Filter Include="shader">
       <UniqueIdentifier>{8d9db4f3-cd2a-5706-89b8-165b4d38908e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Object\Note">
+    <Filter Include="Object\Common">
+      <UniqueIdentifier>{72c2a3af-bb13-42c7-af35-e6c1c989eab8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object\GameObj">
+      <UniqueIdentifier>{9097c6dc-00fa-4ef4-a13c-dfa6d61252a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object\GameObj\NoteObj">
       <UniqueIdentifier>{a62fbf69-e4a1-47c8-bf4a-74a72591c63c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object\TitleObj">
+      <UniqueIdentifier>{06ab818a-b03a-46f0-8aa7-39a600edb020}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object\ResultObj">
+      <UniqueIdentifier>{c111b26a-e456-4d64-ae38-5d227d6ae2e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Object\SettingObj">
+      <UniqueIdentifier>{9839ecbb-dd2a-4d6b-a7d3-8dff9ce85c76}</UniqueIdentifier>
     </Filter>
     <Filter Include="Object\Effect">
       <UniqueIdentifier>{093d0756-d338-481d-8c4c-94afe2749043}</UniqueIdentifier>
@@ -66,11 +81,20 @@
     <ClCompile Include="Source\Component\Audio.cpp">
       <Filter>Component</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Score.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\GameObj\Score.cpp">
+      <Filter>Object\GameObj</Filter>
     </ClCompile>
     <ClCompile Include="Source\Scene\GameScene.cpp">
       <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\ResultObj\ResultAchievement.cpp">
+      <Filter>Object\ResultObj</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\ResultObj\ResultJudgePanel.cpp">
+      <Filter>Object\ResultObj</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\ResultObj\ResultSongInfo.cpp">
+      <Filter>Object\ResultObj</Filter>
     </ClCompile>
     <ClCompile Include="Source\Scene\ResultScene.cpp">
       <Filter>Scene</Filter>
@@ -102,20 +126,20 @@
     <ClCompile Include="ThirdParty\imgui\backends\imgui_impl_win32.cpp">
       <Filter>ThirdParty\imgui\backends</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Lane.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\GameObj\Lane.cpp">
+      <Filter>Object\GameObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\BeatLine.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\GameObj\BeatLine.cpp">
+      <Filter>Object\GameObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Camera.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\Common\Camera.cpp">
+      <Filter>Object\Common</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Polygon2D.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\Common\Polygon2D.cpp">
+      <Filter>Object\Common</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\ExitDialog.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\Common\ExitDialog.cpp">
+      <Filter>Object\Common</Filter>
     </ClCompile>
     <ClCompile Include="Source\Scene\SettingsScene.cpp">
       <Filter>Scene</Filter>
@@ -129,35 +153,35 @@
     <ClCompile Include="Source\Rhythm\SongList.cpp">
       <Filter>Rhythm</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Combo.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\GameObj\Combo.cpp">
+      <Filter>Object\GameObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\JudgeLine.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\GameObj\JudgeLine.cpp">
+      <Filter>Object\GameObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Pause.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\GameObj\Pause.cpp">
+      <Filter>Object\GameObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\TutorialWindow.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\GameObj\TutorialWindow.cpp">
+      <Filter>Object\GameObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Note\ArcNote.cpp">
-      <Filter>Object\Note</Filter>
+    <ClCompile Include="Source\Object\GameObj\NoteObj\ArcNote.cpp">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Note\LongNote.cpp">
-      <Filter>Object\Note</Filter>
+    <ClCompile Include="Source\Object\GameObj\NoteObj\LongNote.cpp">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Note\TapNote.cpp">
-      <Filter>Object\Note</Filter>
+    <ClCompile Include="Source\Object\GameObj\NoteObj\TapNote.cpp">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Note\WheelNote.cpp">
-      <Filter>Object\Note</Filter>
+    <ClCompile Include="Source\Object\GameObj\NoteObj\WheelNote.cpp">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Note\FlickNote.cpp">
-      <Filter>Object\Note</Filter>
+    <ClCompile Include="Source\Object\GameObj\NoteObj\FlickNote.cpp">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\SongPanel.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\GameObj\SongPanel.cpp">
+      <Filter>Object\GameObj</Filter>
     </ClCompile>
     <ClCompile Include="Source\Effect\Effect.cpp">
       <Filter>Object\Effect</Filter>
@@ -177,23 +201,23 @@
     <ClCompile Include="Source\Animation\TimeLine.cpp">
       <Filter>Animation</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\Note\NoteManager.cpp">
-      <Filter>Object\Note</Filter>
+    <ClCompile Include="Source\Object\GameObj\NoteObj\NoteManager.cpp">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\TitleRing.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\TitleObj\TitleRing.cpp">
+      <Filter>Object\TitleObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\TitleMusicWave.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\TitleObj\TitleMusicWave.cpp">
+      <Filter>Object\TitleObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\TitleShard.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\TitleObj\TitleShard.cpp">
+      <Filter>Object\TitleObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\TitleSpark.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\TitleObj\TitleSpark.cpp">
+      <Filter>Object\TitleObj</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Object\TitleRay.cpp">
-      <Filter>Object</Filter>
+    <ClCompile Include="Source\Object\TitleObj\TitleRay.cpp">
+      <Filter>Object\TitleObj</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -236,11 +260,20 @@
     <ClInclude Include="Source\Component\Audio.h">
       <Filter>Component</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Score.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\GameObj\Score.h">
+      <Filter>Object\GameObj</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\GameScene.h">
       <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\ResultObj\ResultAchievement.h">
+      <Filter>Object\ResultObj</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\ResultObj\ResultJudgePanel.h">
+      <Filter>Object\ResultObj</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\ResultObj\ResultSongInfo.h">
+      <Filter>Object\ResultObj</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\ResultScene.h">
       <Filter>Scene</Filter>
@@ -275,20 +308,20 @@
     <ClInclude Include="ThirdParty\imgui\backends\imgui_impl_win32.h">
       <Filter>ThirdParty\imgui\backends</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Lane.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\GameObj\Lane.h">
+      <Filter>Object\GameObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\BeatLine.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\GameObj\BeatLine.h">
+      <Filter>Object\GameObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Camera.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\Common\Camera.h">
+      <Filter>Object\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Polygon2D.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\Common\Polygon2D.h">
+      <Filter>Object\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\ExitDialog.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\Common\ExitDialog.h">
+      <Filter>Object\Common</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\SettingsScene.h">
       <Filter>Scene</Filter>
@@ -302,41 +335,41 @@
     <ClInclude Include="Source\Rhythm\SongList.h">
       <Filter>Rhythm</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Combo.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\GameObj\Combo.h">
+      <Filter>Object\GameObj</Filter>
     </ClInclude>
     <ClInclude Include="Source\Rhythm\Judge.h">
       <Filter>Object</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\JudgeLine.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\GameObj\JudgeLine.h">
+      <Filter>Object\GameObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Pause.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\GameObj\Pause.h">
+      <Filter>Object\GameObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\TutorialWindow.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\GameObj\TutorialWindow.h">
+      <Filter>Object\GameObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Note\ArcNote.h">
-      <Filter>Object\Note</Filter>
+    <ClInclude Include="Source\Object\GameObj\NoteObj\ArcNote.h">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Note\LongNote.h">
-      <Filter>Object\Note</Filter>
+    <ClInclude Include="Source\Object\GameObj\NoteObj\LongNote.h">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\NoteBase.h">
-      <Filter>Object\Note</Filter>
+    <ClInclude Include="Source\Object\GameObj\NoteBase.h">
+      <Filter>Object\GameObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Note\TapNote.h">
-      <Filter>Object\Note</Filter>
+    <ClInclude Include="Source\Object\GameObj\NoteObj\TapNote.h">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Note\WheelNote.h">
-      <Filter>Object\Note</Filter>
+    <ClInclude Include="Source\Object\GameObj\NoteObj\WheelNote.h">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Note\FlickNote.h">
-      <Filter>Object\Note</Filter>
+    <ClInclude Include="Source\Object\GameObj\NoteObj\FlickNote.h">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\SongPanel.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\GameObj\SongPanel.h">
+      <Filter>Object\GameObj</Filter>
     </ClInclude>
     <ClInclude Include="Source\Effect\Effect.h">
       <Filter>Object\Effect</Filter>
@@ -359,26 +392,26 @@
     <ClInclude Include="Source\Animation\TimeLine.h">
       <Filter>Animation</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\Note\NoteManager.h">
-      <Filter>Object\Note</Filter>
+    <ClInclude Include="Source\Object\GameObj\NoteObj\NoteManager.h">
+      <Filter>Object\GameObj\NoteObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\TitleRing.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\TitleObj\TitleRing.h">
+      <Filter>Object\TitleObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\TitleMusicWave.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\TitleObj\TitleMusicWave.h">
+      <Filter>Object\TitleObj</Filter>
     </ClInclude>
     <ClInclude Include="Source\Animation\Spring.h">
       <Filter>Animation</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\TitleShard.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\TitleObj\TitleShard.h">
+      <Filter>Object\TitleObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\TitleSpark.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\TitleObj\TitleSpark.h">
+      <Filter>Object\TitleObj</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Object\TitleRay.h">
-      <Filter>Object</Filter>
+    <ClInclude Include="Source\Object\TitleObj\TitleRay.h">
+      <Filter>Object\TitleObj</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

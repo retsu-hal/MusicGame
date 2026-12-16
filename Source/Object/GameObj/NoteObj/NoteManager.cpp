@@ -17,6 +17,7 @@
 #include "Lane.h"
 #include "Effect.h"
 #include <algorithm>
+#include <cmath>	// std::floor
 
 // 達成率の割合(OnJudge の switch で使う)
 static constexpr double RATE_PERFECT = 1.0;
@@ -112,6 +113,12 @@ void NoteManager::Play()
 
 	for (int &c : m_Count)
 		c = 0;
+	m_Fast = 0;
+	m_Slow = 0;
+	m_OffsetSumMs = 0.0;
+	m_OffsetCount = 0;
+	for (int &t : m_Timing)
+		t = 0;
 	m_Finished = false;
 	m_CursorX = LANE_COUNT * 0.5f;
 	m_MouseLog.clear();
@@ -150,6 +157,12 @@ void NoteManager::SeekTo(double sec)
 	// 集計もやり直す（戻したときに同じノーツを2回数えないように）
 	for (int &c : m_Count)
 		c = 0;
+	m_Fast = 0;
+	m_Slow = 0;
+	m_OffsetSumMs = 0.0;
+	m_OffsetCount = 0;
+	for (int &t : m_Timing)
+		t = 0;
 	m_Score->Reset();
 	m_Score->SetTotalJudges(m_TotalJudges);
 	m_Combo->Reset();
@@ -194,6 +207,45 @@ void NoteManager::OnJudge(Judge judge, int lane, double diff, int width)
 		break;
 	}
 
+	// ずれの記録
+	// ・MISS とスキップは、ずれが無いので数えない
+	// ・width が 0 で来るのはロングの中継点とアークの判定。叩いたタイミングが無い(diff は必ず 0)ので数えない
+	bool hasTiming = false;
+	if (judge == Judge::Perfect || judge == Judge::Great || judge == Judge::Good || judge == Judge::Bad)
+	{
+		if (width > 0)
+		{
+			hasTiming = true;
+		}
+	}
+
+	if (hasTiming)
+	{
+		double ms = diff * 1000.0;		// 秒 → ミリ秒。- なら早い、+ なら遅い
+
+		// 平均用
+		m_OffsetSumMs += ms;
+		m_OffsetCount++;
+
+		// グラフの箱(-135〜-125ms が 0 番、-5〜+5ms が 13 番、+125〜+135ms が 26 番)
+		int bin = (int)std::floor((ms - PlayResult::TIMING_LEFT_MS) / PlayResult::TIMING_BIN_MS);
+		bin = std::clamp(bin, 0, PlayResult::TIMING_BINS - 1);
+		m_Timing[bin]++;
+
+		// FAST / SLOW(PERFECT は数えない。ちょうど 0 はどっちでもない)
+		if (judge != Judge::Perfect)
+		{
+			if (diff < 0.0)
+			{
+				m_Fast++;
+			}
+			else if (diff > 0.0)
+			{
+				m_Slow++;
+			}
+		}
+	}
+
 	// 判定文字と輪
 	if (m_Effect)
 		m_Effect->Show(judge, lane, width, diff);
@@ -212,6 +264,17 @@ void NoteManager::Finish()
 	r.miss = m_Count[(int)Judge::Miss];
 	r.maxCombo = m_Combo->GetMaxCombo();
 	r.totalNotes = m_TotalJudges; // ノーツの数ではなく判定の回数
+	r.fast = m_Fast;
+	r.slow = m_Slow;
+	r.avgOffsetMs = 0.0;
+	if (m_OffsetCount > 0)
+	{
+		r.avgOffsetMs = m_OffsetSumMs / m_OffsetCount;	// 全部 MISS だと 0 で割るので、そのときは 0 のまま
+	}
+	for (int i = 0; i < PlayResult::TIMING_BINS; i++)
+	{
+		r.timing[i] = m_Timing[i];
+	}
 
 	m_Finished = true; // シーン切り替えは GameScene が行う
 }
@@ -284,6 +347,16 @@ void NoteManager::DebugDraw()
 			dragging = ImGui::IsItemActive();		// スライダーを触ってるか（次のフレーム用）
 			if (ImGui::IsItemDeactivatedAfterEdit())
 				SeekTo(seekPos);
+			// リザルトへスキップ:今までの判定のまま結果を書いて、曲が終わった扱いにする
+			// (シーンの切り替えは、いつもどおり GameScene が IsFinished() を見てやる)
+			ImGui::Separator();
+			if (!m_Finished)
+			{
+				if (ImGui::Button("リザルトへスキップ"))
+				{
+					Finish();
+				}
+			}
 		}
 	}
 }

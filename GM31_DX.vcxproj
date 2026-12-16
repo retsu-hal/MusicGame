@@ -77,7 +77,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Note;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Common;$(ProjectDir)Source\Object\GameObj;$(ProjectDir)Source\Object\GameObj\NoteObj;$(ProjectDir)Source\Object\TitleObj;$(ProjectDir)Source\Object\ResultObj;$(ProjectDir)Source\Object\SettingObj;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -100,7 +100,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Note;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Common;$(ProjectDir)Source\Object\GameObj;$(ProjectDir)Source\Object\GameObj\NoteObj;$(ProjectDir)Source\Object\TitleObj;$(ProjectDir)Source\Object\ResultObj;$(ProjectDir)Source\Object\SettingObj;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -121,7 +121,7 @@
       <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Note;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Common;$(ProjectDir)Source\Object\GameObj;$(ProjectDir)Source\Object\GameObj\NoteObj;$(ProjectDir)Source\Object\TitleObj;$(ProjectDir)Source\Object\ResultObj;$(ProjectDir)Source\Object\SettingObj;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -145,7 +145,7 @@
       <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Note;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir)Source\Core;$(ProjectDir)Source\Rhythm;$(ProjectDir)Source\Component;$(ProjectDir)Source\Object;$(ProjectDir)Source\Object\Common;$(ProjectDir)Source\Object\GameObj;$(ProjectDir)Source\Object\GameObj\NoteObj;$(ProjectDir)Source\Object\TitleObj;$(ProjectDir)Source\Object\ResultObj;$(ProjectDir)Source\Object\SettingObj;$(ProjectDir)Source\Effect;$(ProjectDir)Source\Scene;$(ProjectDir)Source\Animation;$(ProjectDir)ThirdParty;$(ProjectDir)ThirdParty\imgui;$(ProjectDir)ThirdParty\assimp\include;$(ProjectDir)ThirdParty\DirectXTex;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -162,30 +162,33 @@
   <ItemGroup>
     <ClCompile Include="Source\Animation\TimeLine.cpp" />
     <ClCompile Include="Source\Core\TextureManager.cpp" />
-    <ClCompile Include="Source\Object\Note\NoteManager.cpp" />
-    <ClCompile Include="Source\Object\TitleMusicWave.cpp" />
-    <ClCompile Include="Source\Object\TitleRay.cpp" />
-    <ClCompile Include="Source\Object\TitleRing.cpp" />
-    <ClCompile Include="Source\Object\TitleShard.cpp" />
-    <ClCompile Include="Source\Object\TitleSpark.cpp" />
+    <ClCompile Include="Source\Object\GameObj\NoteObj\NoteManager.cpp" />
+    <ClCompile Include="Source\Object\ResultObj\ResultAchievement.cpp" />
+    <ClCompile Include="Source\Object\ResultObj\ResultJudgePanel.cpp" />
+    <ClCompile Include="Source\Object\ResultObj\ResultSongInfo.cpp" />
+    <ClCompile Include="Source\Object\TitleObj\TitleMusicWave.cpp" />
+    <ClCompile Include="Source\Object\TitleObj\TitleRay.cpp" />
+    <ClCompile Include="Source\Object\TitleObj\TitleRing.cpp" />
+    <ClCompile Include="Source\Object\TitleObj\TitleShard.cpp" />
+    <ClCompile Include="Source\Object\TitleObj\TitleSpark.cpp" />
     <ClCompile Include="Source\Scene\LoadingScene.cpp" />
     <ClCompile Include="Source\Effect\ShardEffect.cpp" />
     <ClCompile Include="Source\Effect\TriEffect.cpp" />
-    <ClCompile Include="Source\Object\Note\ArcNote.cpp" />
+    <ClCompile Include="Source\Object\GameObj\NoteObj\ArcNote.cpp" />
     <ClCompile Include="Source\Effect\Effect.cpp" />
-    <ClCompile Include="Source\Object\Note\FlickNote.cpp" />
-    <ClCompile Include="Source\Object\JudgeLine.cpp" />
-    <ClCompile Include="Source\Object\Note\LongNote.cpp" />
-    <ClCompile Include="Source\Object\Combo.cpp" />
-    <ClCompile Include="Source\Object\Camera.cpp" />
-    <ClCompile Include="Source\Object\ExitDialog.cpp" />
-    <ClCompile Include="Source\Object\Lane.cpp" />
-    <ClCompile Include="Source\Object\BeatLine.cpp" />
-    <ClCompile Include="Source\Object\Pause.cpp" />
-    <ClCompile Include="Source\Object\SongPanel.cpp" />
-    <ClCompile Include="Source\Object\Note\TapNote.cpp" />
-    <ClCompile Include="Source\Object\Polygon2D.cpp" />
-    <ClCompile Include="Source\Object\Note\WheelNote.cpp" />
+    <ClCompile Include="Source\Object\GameObj\NoteObj\FlickNote.cpp" />
+    <ClCompile Include="Source\Object\GameObj\JudgeLine.cpp" />
+    <ClCompile Include="Source\Object\GameObj\NoteObj\LongNote.cpp" />
+    <ClCompile Include="Source\Object\GameObj\Combo.cpp" />
+    <ClCompile Include="Source\Object\Common\Camera.cpp" />
+    <ClCompile Include="Source\Object\Common\ExitDialog.cpp" />
+    <ClCompile Include="Source\Object\GameObj\Lane.cpp" />
+    <ClCompile Include="Source\Object\GameObj\BeatLine.cpp" />
+    <ClCompile Include="Source\Object\GameObj\Pause.cpp" />
+    <ClCompile Include="Source\Object\GameObj\SongPanel.cpp" />
+    <ClCompile Include="Source\Object\GameObj\NoteObj\TapNote.cpp" />
+    <ClCompile Include="Source\Object\Common\Polygon2D.cpp" />
+    <ClCompile Include="Source\Object\GameObj\NoteObj\WheelNote.cpp" />
     <ClCompile Include="Source\Rhythm\Chart.cpp" />
     <ClCompile Include="Source\Rhythm\Settings.cpp" />
     <ClCompile Include="Source\Rhythm\Conductor.cpp" />
@@ -195,7 +198,7 @@
     <ClCompile Include="Source\Core\Renderer.cpp" />
     <ClCompile Include="Source\Core\ShaderManager.cpp" />
     <ClCompile Include="Source\Component\Audio.cpp" />
-    <ClCompile Include="Source\Object\Score.cpp" />
+    <ClCompile Include="Source\Object\GameObj\Score.cpp" />
     <ClCompile Include="Source\Rhythm\SongList.cpp" />
     <ClCompile Include="Source\Scene\GameScene.cpp" />
     <ClCompile Include="Source\Scene\ResultScene.cpp" />
@@ -210,38 +213,41 @@
     <ClCompile Include="ThirdParty\imgui\imgui_widgets.cpp" />
     <ClCompile Include="ThirdParty\imgui\backends\imgui_impl_dx11.cpp" />
     <ClCompile Include="ThirdParty\imgui\backends\imgui_impl_win32.cpp" />
-    <ClCompile Include="Source\Object\TutorialWindow.cpp" />
+    <ClCompile Include="Source\Object\GameObj\TutorialWindow.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Animation\Easing.h" />
     <ClInclude Include="Source\Animation\Spring.h" />
     <ClInclude Include="Source\Animation\TimeLine.h" />
     <ClInclude Include="Source\Core\TextureManager.h" />
-    <ClInclude Include="Source\Object\Note\NoteManager.h" />
-    <ClInclude Include="Source\Object\TitleMusicWave.h" />
-    <ClInclude Include="Source\Object\TitleRay.h" />
-    <ClInclude Include="Source\Object\TitleRing.h" />
-    <ClInclude Include="Source\Object\TitleShard.h" />
-    <ClInclude Include="Source\Object\TitleSpark.h" />
+    <ClInclude Include="Source\Object\GameObj\NoteObj\NoteManager.h" />
+    <ClInclude Include="Source\Object\ResultObj\ResultAchievement.h" />
+    <ClInclude Include="Source\Object\ResultObj\ResultJudgePanel.h" />
+    <ClInclude Include="Source\Object\ResultObj\ResultSongInfo.h" />
+    <ClInclude Include="Source\Object\TitleObj\TitleMusicWave.h" />
+    <ClInclude Include="Source\Object\TitleObj\TitleRay.h" />
+    <ClInclude Include="Source\Object\TitleObj\TitleRing.h" />
+    <ClInclude Include="Source\Object\TitleObj\TitleShard.h" />
+    <ClInclude Include="Source\Object\TitleObj\TitleSpark.h" />
     <ClInclude Include="Source\Scene\LoadingScene.h" />
     <ClInclude Include="Source\Effect\ShardEffect.h" />
     <ClInclude Include="Source\Effect\TriEffect.h" />
-    <ClInclude Include="Source\Object\Note\ArcNote.h" />
+    <ClInclude Include="Source\Object\GameObj\NoteObj\ArcNote.h" />
     <ClInclude Include="Source\Effect\Effect.h" />
-    <ClInclude Include="Source\Object\Note\FlickNote.h" />
-    <ClInclude Include="Source\Object\JudgeLine.h" />
-    <ClInclude Include="Source\Object\Note\LongNote.h" />
-    <ClInclude Include="Source\Object\NoteBase.h" />
-    <ClInclude Include="Source\Object\Combo.h" />
-    <ClInclude Include="Source\Object\Camera.h" />
-    <ClInclude Include="Source\Object\ExitDialog.h" />
-    <ClInclude Include="Source\Object\Lane.h" />
-    <ClInclude Include="Source\Object\BeatLine.h" />
-    <ClInclude Include="Source\Object\Pause.h" />
-    <ClInclude Include="Source\Object\SongPanel.h" />
-    <ClInclude Include="Source\Object\Note\TapNote.h" />
-    <ClInclude Include="Source\Object\Polygon2D.h" />
-    <ClInclude Include="Source\Object\Note\WheelNote.h" />
+    <ClInclude Include="Source\Object\GameObj\NoteObj\FlickNote.h" />
+    <ClInclude Include="Source\Object\GameObj\JudgeLine.h" />
+    <ClInclude Include="Source\Object\GameObj\NoteObj\LongNote.h" />
+    <ClInclude Include="Source\Object\GameObj\NoteBase.h" />
+    <ClInclude Include="Source\Object\GameObj\Combo.h" />
+    <ClInclude Include="Source\Object\Common\Camera.h" />
+    <ClInclude Include="Source\Object\Common\ExitDialog.h" />
+    <ClInclude Include="Source\Object\GameObj\Lane.h" />
+    <ClInclude Include="Source\Object\GameObj\BeatLine.h" />
+    <ClInclude Include="Source\Object\GameObj\Pause.h" />
+    <ClInclude Include="Source\Object\GameObj\SongPanel.h" />
+    <ClInclude Include="Source\Object\GameObj\NoteObj\TapNote.h" />
+    <ClInclude Include="Source\Object\Common\Polygon2D.h" />
+    <ClInclude Include="Source\Object\GameObj\NoteObj\WheelNote.h" />
     <ClInclude Include="Source\Rhythm\Chart.h" />
     <ClInclude Include="Source\Rhythm\Judge.h" />
     <ClInclude Include="Source\Rhythm\Settings.h" />
@@ -257,7 +263,7 @@
     <ClInclude Include="Source\Core\ShaderManager.h" />
     <ClInclude Include="Source\Core\Vector3.h" />
     <ClInclude Include="Source\Component\Audio.h" />
-    <ClInclude Include="Source\Object\Score.h" />
+    <ClInclude Include="Source\Object\GameObj\Score.h" />
     <ClInclude Include="Source\Rhythm\SongList.h" />
     <ClInclude Include="Source\Scene\GameScene.h" />
     <ClInclude Include="Source\Scene\ResultScene.h" />
@@ -273,7 +279,7 @@
     <ClInclude Include="ThirdParty\imgui\imstb_truetype.h" />
     <ClInclude Include="ThirdParty\imgui\backends\imgui_impl_dx11.h" />
     <ClInclude Include="ThirdParty\imgui\backends\imgui_impl_win32.h" />
-    <ClInclude Include="Source\Object\TutorialWindow.h" />
+    <ClInclude Include="Source\Object\GameObj\TutorialWindow.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shader\common.hlsl">
