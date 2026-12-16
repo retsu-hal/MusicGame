@@ -238,7 +238,7 @@ void FlickNote::DrawDir(int dir, float now, float speed)
             XMMATRIX WorldMatrix, ScaleMatrix, RotMatrix, TransMatrix;
             ScaleMatrix = XMMatrixScaling((x[i + 1] - x[i]) * m_Layout.laneWidth, m_Layout.laneWidth * (64.0f / 120.0f), 1.0f);
             RotMatrix = XMMatrixRotationRollPitchYaw(XM_PIDIV2, 0.0f, 0.0f);
-            TransMatrix = XMMatrixTranslation(centerX, LayerHeight(n.layer), z);
+            TransMatrix = XMMatrixTranslation(centerX, Lane::LayerHeight(n.layer), z);
             WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
             Renderer::SetWorldMatrix(WorldMatrix);
 

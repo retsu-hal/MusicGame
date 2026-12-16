@@ -50,14 +50,6 @@ void NoteManager::Update()
 	const double now = Conductor::GetSongTime();
 	const float dt = Manager::GetDeltaTime();
 
-	// 段の切り替え(ノーツの判定より先。NoteManager は TapNote より先に足してあるので、先に Update される)
-	// 奥に回す(+)で上段、手前に回す(-)で下段
-	int wheel = Input::GetMouseWheel();
-	if (wheel > 0)
-		m_PlayLayer = 1;
-	if (wheel < 0)
-		m_PlayLayer = 0;
-
 	// マウスの横の移動量で、カーソルを動かす(レーンの幅の中で止める)。左右フリック用に記録もする
 	const float move = Input::GetMouseMoveX() * Settings::mouseSensitivity; // レーン単位
 
@@ -113,11 +105,14 @@ void NoteManager::Play()
 {
 	if (!m_Music)
 		return;
+	Lane* lane = Manager::GetGameObject<Lane>();
+
+	if (lane)
+		lane->ResetLayer();
 
 	for (int &c : m_Count)
 		c = 0;
 	m_Finished = false;
-	m_PlayLayer = 0; // 下段から始める
 	m_CursorX = LANE_COUNT * 0.5f;
 	m_MouseLog.clear();
 

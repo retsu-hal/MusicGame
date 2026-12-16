@@ -84,7 +84,9 @@ void TapNote::Update()
 		return;
 
 	const double now = Conductor::GetSongTime();
-	const int layer = m_Manager->GetPlayLayer(); // 今いる段のノーツだけ叩ける
+	Lane* laneObj = Manager::GetGameObject<Lane>();
+	if (!laneObj) return;
+	const int layer = laneObj->GetPlayerLayer(); // 今いる段のノーツだけ叩ける
 
 	// 1. キーが押されたレーンを判定(押された瞬間の時刻を使う)
 	for (const KeyEvent &e : Input::GetKeyEvents())
@@ -111,7 +113,9 @@ void TapNote::Draw()
 {
 	const float now = (float)Conductor::GetSongTime();
 	const float speed = Settings::noteSpeed;
-	const int layer = m_Manager->GetPlayLayer(); // 今いる段のノーツだけ叩ける
+	Lane* laneObj = Manager::GetGameObject<Lane>();
+	if (!laneObj) return;
+	const int layer = laneObj->GetPlayerLayer(); // 今いる段のノーツだけ叩ける
 
 	// ----- 全ノーツ共通の設定(最初に 1 回) -----
 	// カメラ(3D のビュー・射影)
@@ -146,7 +150,7 @@ void TapNote::Draw()
 
 		// レーンの真ん中(レーン全体の真ん中が x = 0)、段の高さ、奥行き z
 		float x = (n.lane + 0.5f - LANE_COUNT * 0.5f) * m_Layout.laneWidth;
-		float y = LayerHeight(n.layer);
+		float y = Lane::LayerHeight(n.layer);
 
 		// マトリックス設定
 		XMMATRIX WorldMatrix, ScaleMatrix, RotMatrix, TransMatrix;
@@ -160,15 +164,16 @@ void TapNote::Draw()
 		// テクスチャ設定(段ごとの画像)
 		Renderer::GetDeviceContext()->PSSetShaderResources(0, 1, &m_TapTexture[n.layer]);
 
-		// いない段のノーツは薄く(いる段 1.0、いない段 0.35)
-		float here = 0.35f;
-		if (n.layer == 1)
-			here = (float)layer;
+		float here = 0.0f;				// いない段のノーツ
+		if (n.layer == layer)
+		{
+			here = 1.0f;				// いる段のノーツ
+		}
 		float alpha = fade * (0.35f + 0.65f * here);
 
 		// マテリアル設定(段ごとの色)
 		MATERIAL material{};
-		material.Diffuse = XMFLOAT4(1.0f, 1.0f, 1.0f, alpha);
+		material.Diffuse = XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f*alpha);
 		material.TextureEnable = true;
 		Renderer::SetMaterial(material);
 

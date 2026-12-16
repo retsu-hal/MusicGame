@@ -6,6 +6,7 @@
 #include "NoteManager.h"
 #include "Lane.h"
 #include "Effect.h"
+#include "Camera.h"
 #include <algorithm>
 
 static constexpr float SHOW_TIME = 0.5f;  // 判定文字を出しておく時間(秒)★
@@ -125,12 +126,14 @@ void Effect::Update()
 void Effect::Draw()
 {
     NoteManager *noteManager = Manager::GetGameObject<NoteManager>();
-    if (!noteManager)
-        return;
+	Lane* lane = Manager::GetGameObject<Lane>();
+    CAMERA* camera = Manager::GetGameObject<CAMERA>();
+    if (!camera||!lane||!noteManager) return;
 
     // 今いる面の判定ラインの、画面での高さ(奥行き 0 なので世界の 1 = 画面の 1 ピクセル)
     const Layout L;
-    const float lineY = L.judgeLineY - UPPER_HEIGHT ;
+    const float floorY = Lane::LayerHeight(lane->GetPlayerLayer());		// 今いる段の床の高さ(世界)
+    const float lineY = HORIZON_Y + (camera->GetPosition().y - floorY);	// 画面の y(下向き)
     const float centerX = SCREEN_WIDTH * 0.5f;
 
     // ----- 共通の設定(最初に 1 回) -----

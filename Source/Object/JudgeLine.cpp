@@ -72,7 +72,10 @@ void JudgeLine::Draw()
 	NoteManager *noteManager = Manager::GetGameObject<NoteManager>();
 	if (!noteManager) return;
 
-	m_play.height = LayerHeight(noteManager->GetPlayLayer()); // 今いる段の高さ
+	Lane* lane = Manager::GetGameObject<Lane>();
+	if (!lane) return;
+
+	m_play.height = Lane::LayerHeight(lane->GetPlayerLayer()); // 今いる段の高さ
 
 	// ----- 共通の設定(最初に 1 回) -----
 	Renderer::ClearDepth(); // 前のまま

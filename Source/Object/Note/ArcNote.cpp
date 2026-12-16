@@ -162,7 +162,7 @@ void ArcNote::Draw()
 
 	for (const ArcData &arc : m_Arcs)
 	{
-		m_Layout.height = LayerHeight(arc.layer);
+		m_Layout.height = Lane::LayerHeight(arc.layer);
 
 		D3D11_MAPPED_SUBRESOURCE msr;
 		Renderer::GetDeviceContext()->Map(m_vertexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &msr);
@@ -240,7 +240,7 @@ void ArcNote::Draw()
 		if (!arc.OnCursor)
 			continue; // 乗ってないときは印を出さない
 
-		m_Layout.height = LayerHeight(arc.layer);
+		m_Layout.height = Lane::LayerHeight(arc.layer);
 		TransMatrix = XMMatrixTranslation((XAt(arc, now) - LANE_COUNT * 0.5f) * m_Layout.laneWidth, m_Layout.height, 0.0f);
 		WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
 		Renderer::SetWorldMatrix(WorldMatrix);

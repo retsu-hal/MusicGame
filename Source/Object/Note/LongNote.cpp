@@ -81,7 +81,9 @@ void LongNote::Update()
 	if (!Conductor::IsPlaying())
 		return; // ポーズ中・再開のカウント中は何もしない
 	const double now = Conductor::GetSongTime();
-	const int layer = m_Manager->GetPlayLayer();
+	Lane* laneObj = Manager::GetGameObject<Lane>();
+	if (!laneObj) return;
+	const int layer = laneObj->GetPlayerLayer();
 
 	// 1. 押した瞬間:始点(タップと同じ。今いる段のノーツだけ)
 	for (const KeyEvent &e : Input::GetKeyEvents())
@@ -162,7 +164,7 @@ void LongNote::Draw()
 		zEnd = std::min(zEnd, Z_FAR); // 奥ははみ出さない
 
 		float x = (n.lane + 0.5f - LANE_COUNT * 0.5f) * m_Layout.laneWidth;
-		float y = LayerHeight(n.layer);
+		float y = Lane::LayerHeight(n.layer);
 
 		// マトリックス設定(帯の真ん中に、帯の長さで)
 
@@ -218,7 +220,7 @@ void LongNote::Draw()
 
 			XMMATRIX WorldMatrix, RotMatrix, TransMatrix;
 			// マトリックス設定
-			TransMatrix = XMMatrixTranslation((n.lane + 0.5f - LANE_COUNT * 0.5f) * m_Layout.laneWidth, LayerHeight(n.layer), z);
+			TransMatrix = XMMatrixTranslation((n.lane + 0.5f - LANE_COUNT * 0.5f) * m_Layout.laneWidth, Lane::LayerHeight(n.layer), z);
 			RotMatrix = XMMatrixRotationRollPitchYaw(XM_PIDIV2, 0.0f, 0.0f);
 			WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
 			Renderer::SetWorldMatrix(WorldMatrix);

@@ -34,9 +34,6 @@ private:
 	Combo *m_Combo = nullptr;
 	Effect *m_Effect = nullptr;
 
-	// 段
-	int m_PlayLayer = 0;		  // 今いる段 0:下段 1:上段(判定はこっちを見る)
-
 	// カーソル
 	float m_CursorX = 0.0f;
 	std::deque<MouseSample> m_MouseLog;
@@ -64,7 +61,6 @@ public:
 	void OnJudge(Judge judge, int lane, double diff, int width = 1); // ノーツが判定したら呼ぶ
 
 	const Chart &GetChart() const { return m_Chart; }
-	int GetPlayLayer() const { return m_PlayLayer; }
 	bool IsFinished() const { return m_Finished; }
 	float GetCursorX() const { return m_CursorX; }
 	float GetFlickMove() const;

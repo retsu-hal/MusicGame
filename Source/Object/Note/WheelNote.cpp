@@ -173,7 +173,7 @@ void WheelNote::DrawDir(int dir, float now, float speed)
 	int layer = 1;
 	if (dir > 0)
 		layer = 0;
-	const float height = LayerHeight(layer);
+	const float height = Lane::LayerHeight(layer);
 
 	// バーの大きさ。幅 = レーン全体、厚み = 画像の縦横比(1440 × 128)を保つ
 	const float barW = m_Layout.laneWidth * LANE_COUNT;

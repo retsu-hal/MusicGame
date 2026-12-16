@@ -13,8 +13,6 @@ constexpr int LANE_COUNT = 5;		   // レーンの数
 constexpr float UPPER_HEIGHT = 200.0f; // 上段の高さ
 constexpr float FLOOR_Y = 200.0f;      // 下段の床の高さ(カメラ 1010 に合わせた)
 
-// 段の高さ。0 = 下段、1 = 上段。床・判定ライン・ノーツ・拍の線はみんなこれを使う
-inline float LayerHeight(int layer) { return FLOOR_Y + UPPER_HEIGHT * layer; }
 
 // レーンの並び方。レーン上の位置と奥行きを、3D の世界座標にする
 struct Layout
@@ -42,22 +40,23 @@ struct NeonParam
 class Lane : public GameObject
 {
 private:
-	Layout m_bottomrow;
-	Layout m_upperrow ;
-	ID3D11ShaderResourceView *m_WhiteTex = nullptr;
-	ID3D11ShaderResourceView *m_LaneTex = nullptr;
+	ID3D11ShaderResourceView* m_WhiteTex = nullptr;
+	ID3D11ShaderResourceView* m_LaneTex = nullptr;
 	ID3D11ShaderResourceView* m_KeyTex[LANE_COUNT] = {};
-	const ShaderSet *m_Shader = nullptr;
+
+	const ShaderSet* m_Shader = nullptr;
 	const ShaderSet* m_NeonShader = nullptr;
 	const ShaderSet* m_FloorShader = nullptr; // 床+押したレーンの光(LaneFloorPS)
+
 	float m_Glow[LANE_COUNT] = {};
 	NeonParam m_Neon;
 
-	void DrawNeon(const Layout &layout); // 1面ぶんの両端のネオン
-	void DrawDepthLine(const Layout &L, float laneX, float width, const XMFLOAT4 &color);
+	// 段(0:下段 1:上段)
+	int   m_PlayerLayer = 0;							// プレイヤーが操作している段
+	int m_LaneLayer[2] = { 0, 1 };				// レーンの段。0 = 下段、1 = 上段。
 
 public:
-	static constexpr BYTE KEYS[LANE_COUNT] = {'A', 'S', 'D', 'F', VK_SPACE}; // 各レーンのキー
+	static constexpr BYTE KEYS[LANE_COUNT] = { 'A', 'S', 'D', 'F', VK_SPACE }; // 各レーンのキー
 
 	void Init() override;
 	void Uninit() override;
@@ -65,5 +64,11 @@ public:
 	void Draw() override;
 	void DebugDraw() override; // F1 のデバッグ画面の「レーン」「ネオン」欄
 
+	// 段の高さ。0 = 下段、1 = 上段。床・判定ライン・ノーツ・拍の線はみんなこれを使う
+	static float LayerHeight(float layer) { return FLOOR_Y + UPPER_HEIGHT * layer; }
+
 	NeonParam& GetNeon() { return m_Neon; } // デバッグ画面から書き換える用
+
+	void  ResetLayer();			// 下段・止まった状態に戻す(曲の最初・リトライ)
+	int   GetPlayerLayer() const { return m_PlayerLayer; }
 };

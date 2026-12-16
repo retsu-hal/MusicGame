@@ -48,11 +48,14 @@ void BeatLine::Draw()
 	NoteManager* noteManager = Manager::GetGameObject<NoteManager>();
 	if (!noteManager)
 		return;
+	Lane* lane = Manager::GetGameObject<Lane>();
+	if (!lane)
+		return;
 
 	const Chart& chart = noteManager->GetChart();
 	const float now = (float)Conductor::GetSongTime();
 	const float speed = Settings::noteSpeed;
-	const float height = LayerHeight(noteManager->GetPlayLayer()); // 今いる段の高さ
+	const float height = Lane::LayerHeight(lane->GetPlayerLayer()); // 今いる段の高さ
 	const float width = LANE_COUNT * Layout::laneWidth;               // レーン全部の幅
 
 	// ----- 描く準備 -----

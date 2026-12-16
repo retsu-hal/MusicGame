@@ -6,11 +6,10 @@
 #include "Chart.h"
 #include "Camera.h"
 #include "Conductor.h"
-#include "Settings.h"
 #include "NoteManager.h"
 #include "ShaderManager.h"
 #include "TextureManager.h"
-#include <cmath>
+#include "Easing.h"
 #include <algorithm>
 
 // キーの文字の画像と幅
@@ -80,8 +79,6 @@ void Lane::Init()
 		m_KeyTex[i] = TextureManager::Load(KEY_FILE[i]);
 	}
 
-	//上段の高さを設定
-	m_bottomrow.height = 0;
 }
 
 void Lane::Uninit()
@@ -94,6 +91,15 @@ void Lane::Uninit()
 void Lane::Update()
 {
 	float dt = Manager::GetDeltaTime();
+	
+	if (Conductor::IsPlaying())
+	{
+		int wheel = Input::GetMouseWheel();
+
+		if (wheel > 0)		m_PlayerLayer = 1;
+		else if (wheel < 0)		m_PlayerLayer = 0;
+	}
+
 
 	// 押したキーのレーンを光らせる（徐々に暗くする）
 	for (int i = 0; i < LANE_COUNT; i++)
@@ -111,8 +117,6 @@ void Lane::Draw()
 	NoteManager *noteManager = Manager::GetGameObject<NoteManager>();
 	if (!noteManager)
 		return;
-
-	m_bottomrow.height = LayerHeight(noteManager->GetPlayLayer()); // 今いる段の高さ
 
 	// ----- 共通の設定(最初に 1 回) -----
 	Renderer::ClearDepth(); // 背景(2D)が書いた深度を消す(前のまま)
@@ -137,36 +141,60 @@ void Lane::Draw()
 	XMMATRIX WorldMatrix, ScaleMatrix, RotMatrix, TransMatrix;
 	MATERIAL material{};
 
-	// ----- 1. 床 + 押しているレーンの光(LaneFloorPS。板 1 枚) -----
-	m_FloorShader->Set();
-	Renderer::GetDeviceContext()->PSSetShaderResources(0, 1, &m_LaneTex);
+	for(int layer=0;layer<2;layer++)
+	{
+		Layout lane;
+		lane.height=LayerHeight(m_LaneLayer[layer]);
 
-	ScaleMatrix = XMMatrixScaling(LANE_COUNT * Layout::laneWidth, Z_FAR - Z_NEAR, 1.0f); // 5レーンぶんの幅
-	RotMatrix = XMMatrixRotationRollPitchYaw(XM_PIDIV2, 0.0f, 0.0f);
-	TransMatrix = XMMatrixTranslation(0.0f, m_bottomrow.height, (Z_FAR + Z_NEAR) * 0.5f);   // 真ん中に1枚
-	WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
-	Renderer::SetWorldMatrix(WorldMatrix);
+		bool active = (m_PlayerLayer == layer); // プレイヤーが操作している段かどうか
 
-	// Material設定
-	material.Diffuse  = XMFLOAT4(1.0f, 1.0f, 1.0f, 0.95f);                    // 床
-	material.Ambient  = XMFLOAT4(m_Glow[0], m_Glow[1], m_Glow[2], m_Glow[3]); // レーン 0〜3 の光
-	material.Specular = XMFLOAT4(m_Glow[4], 0.0f, 0.0f, 0.0f);                // レーン 4 の光
-	material.Emission = XMFLOAT4(0.59f, 0.47f, 1.0f, 0.45f);                 // 光の色と一番濃いとき
-	material.TextureEnable = true;
-	Renderer::SetMaterial(material);
+		float alpha = 0.35f;
+		if (active) alpha = 1.0f;
 
-	Renderer::GetDeviceContext()->Draw(4, 0);
+		RotMatrix = XMMatrixRotationRollPitchYaw(XM_PIDIV2, 0.0f, 0.0f);
 
-	m_Shader->Set(); // 元のシェーダーに戻す
-	Renderer::GetDeviceContext()->PSSetShaderResources(0, 1, &m_WhiteTex); // キー枠は白い画像を使う
 
-		// ----- 両端のネオン(laneNeonPS。加算) -----
+		// ----- 1. 床 + 押しているレーンの光(LaneFloorPS。板 1 枚) -----
+		if(active)
+		{ 
+			m_FloorShader->Set();
+			Renderer::GetDeviceContext()->PSSetShaderResources(0, 1, &m_LaneTex);
+
+
+
+			ScaleMatrix = XMMatrixScaling(LANE_COUNT * Layout::laneWidth, Z_FAR - Z_NEAR, 1.0f); // 5レーンぶんの幅
+			TransMatrix = XMMatrixTranslation(0.0f, lane.height, (Z_FAR + Z_NEAR) * 0.5f);   // 真ん中に1枚
+			WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
+			Renderer::SetWorldMatrix(WorldMatrix);
+
+			// Material設定
+			material.Diffuse = XMFLOAT4(1.0f, 1.0f, 1.0f, 0.95f * alpha);	// 床(いない段は薄く)
+			material.Emission = XMFLOAT4(0.59f, 0.47f, 1.0f, 0.45f);		// 光の色と一番濃いとき
+			// キーの光は、いる段だけ
+			material.Ambient = XMFLOAT4(0.0f, 0.0f, 0.0f, 0.0f);
+			material.Specular = XMFLOAT4(0.0f, 0.0f, 0.0f, 0.0f);
+			if (active)
+			{
+				material.Ambient = XMFLOAT4(m_Glow[0], m_Glow[1], m_Glow[2], m_Glow[3]); // レーン 0〜3 の光
+				material.Specular = XMFLOAT4(m_Glow[4], 0.0f, 0.0f, 0.0f);                // レーン 4 の光
+			}
+			material.TextureEnable = true;
+			Renderer::SetMaterial(material);
+
+			Renderer::GetDeviceContext()->Draw(4, 0);
+		}
+
+
+		m_Shader->Set(); // 元のシェーダーに戻す
+		Renderer::GetDeviceContext()->PSSetShaderResources(0, 1, &m_WhiteTex); // キー枠は白い画像を使う
+
+		// ----- 2.両端のネオン(laneNeonPS。加算) -----
 		m_NeonShader->Set();
 		Renderer::SetAddEnable(true);
 
-		
-		ScaleMatrix = XMMatrixScaling(LANE_COUNT * m_bottomrow.laneWidth, Z_FAR - Z_NEAR, 1.0f);
-		TransMatrix = XMMatrixTranslation(0.0f, m_bottomrow.height, (Z_FAR + Z_NEAR) * 0.5f);
+
+		ScaleMatrix = XMMatrixScaling(LANE_COUNT * lane.laneWidth, Z_FAR - Z_NEAR, 1.0f);
+		TransMatrix = XMMatrixTranslation(0.0f, lane.height, (Z_FAR + Z_NEAR) * 0.5f);
 		WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
 		Renderer::SetWorldMatrix(WorldMatrix);
 
@@ -174,7 +202,7 @@ void Lane::Draw()
 		material.Diffuse = XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
 		material.Ambient = XMFLOAT4(m_Neon.left.x, m_Neon.left.y, m_Neon.left.z, 0.0f);     // 左の色
 		material.Specular = XMFLOAT4(m_Neon.right.x, m_Neon.right.y, m_Neon.right.z, 0.0f);  // 右の色
-		material.Emission = XMFLOAT4(m_Neon.falloff, m_Neon.intensity, m_Neon.core, LANE_COUNT * Layout::laneWidth);   // 太さ・強さ・芯
+		material.Emission = XMFLOAT4(m_Neon.falloff, m_Neon.intensity * alpha, m_Neon.core, LANE_COUNT * Layout::laneWidth);   // 太さ・強さ(いない段は暗く)・芯
 		Renderer::SetMaterial(material);
 
 		Renderer::GetDeviceContext()->Draw(4, 0);
@@ -182,25 +210,28 @@ void Lane::Draw()
 		Renderer::SetAddEnable(false);
 		m_Shader->Set(); // 元のシェーダーに戻す
 
-		// ----- 2. キーの枠-----
+		if (!active) continue; // プレイヤーが操作していない段は、キー枠と文字は描かない	
+
+		// ----- 3. キーの枠-----
 		for (int i = 0; i < LANE_COUNT; i++)
 		{
-			ScaleMatrix = XMMatrixScaling(0.76f * m_bottomrow.laneWidth, 60.0f, 1.0f);
-			TransMatrix = XMMatrixTranslation((i + 0.5f - LANE_COUNT * 0.5f) * m_bottomrow.laneWidth, m_bottomrow.height, KEY_Z);
+			ScaleMatrix = XMMatrixScaling(0.76f * lane.laneWidth, 60.0f, 1.0f);
+			TransMatrix = XMMatrixTranslation((i + 0.5f - LANE_COUNT * 0.5f) * lane.laneWidth, lane.height, KEY_Z);
 			WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
 			Renderer::SetWorldMatrix(WorldMatrix);
 
-			material.Diffuse = XMFLOAT4(0.59f, 0.47f, 1.0f, 0.10f + 0.35f * m_Glow[i]); 
+			material.Diffuse = XMFLOAT4(0.59f, 0.47f, 1.0f, 0.10f + 0.35f * m_Glow[i]);
 			Renderer::SetMaterial(material);
 
 			Renderer::GetDeviceContext()->Draw(4, 0);
 		}
 
-		// ----- ３. キーの文字 -----
+		// ----- 4. キーの文字 -----
 		for (int i = 0; i < LANE_COUNT; i++)
 		{
 			// 映ったときに、画像のピクセルどおりの大きさになるように k で割る
-			ScaleMatrix = XMMatrixScaling(KEY_W[i] * (CAMERA_DIST + KEY_Z) / CAMERA_DIST, 41.0f * (CAMERA_DIST + KEY_Z) / CAMERA_DIST, 1.0f);			TransMatrix = XMMatrixTranslation((i + 0.5f - LANE_COUNT * 0.5f) * m_bottomrow.laneWidth, m_bottomrow.height, KEY_Z);
+			ScaleMatrix = XMMatrixScaling(KEY_W[i] * (CAMERA_DIST + KEY_Z) / CAMERA_DIST, 41.0f * (CAMERA_DIST + KEY_Z) / CAMERA_DIST, 1.0f);
+			TransMatrix = XMMatrixTranslation((i + 0.5f - LANE_COUNT * 0.5f) * lane.laneWidth, lane.height, KEY_Z);
 			WorldMatrix = ScaleMatrix * RotMatrix * TransMatrix;
 			Renderer::SetWorldMatrix(WorldMatrix);
 
@@ -219,6 +250,10 @@ void Lane::Draw()
 			Renderer::GetDeviceContext()->Draw(4, 0);
 		}
 
+
+	}
+
+	
 		Renderer::SetDepthEnable(true); // 122行目で切った深度を戻す
 }
 
@@ -273,4 +308,9 @@ void Lane::DebugDraw()
 			ImGui::SetClipboardText(buf);
 		}
 	}
+}
+
+void Lane::ResetLayer()
+{
+	m_PlayerLayer = 0;
 }
