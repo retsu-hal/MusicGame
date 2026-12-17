@@ -14,6 +14,7 @@
 #include "Manager.h"
 #include "Input.h"
 #include "Polygon2D.h"
+#include "NumberAtlas.h"	// AtlasCell(数字アトラスのマスの番号)
 #include "Audio.h"
 #include "Settings.h"
 #include "SettingsScene.h"
@@ -80,15 +81,6 @@
 #define WINDOW_W     (150.0f)	// 「WINDOW」の画像の幅
 #define FULLSCREEN_W (224.0f)	// 「FULLSCREEN」の画像の幅
 
-// スプライトの番号
-static int AtlasCell(char c)
-{
-	if (c >= '0' && c <= '9') return c - '0';	// '0'〜'9' → 0〜9
-	if (c == '.') return 10;
-	if (c == '+') return 13;
-	if (c == '-') return 14;
-	return 15;									// それ以外(ここには来ない想定)
-}
 //==============================================================================
 //グローバル変数
 //==============================================================================

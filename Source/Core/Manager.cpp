@@ -12,6 +12,7 @@
 #include "Settings.h"
 #include "NoteManager.h"
 #include "Lane.h"
+#include "Fade.h"
 #include <cmath>
 
 // staticメンバー変数はcppで定義する必要がある
@@ -47,6 +48,7 @@ void Manager::Init()
 	ImGui_ImplWin32_Init(GetWindow());
 	ImGui_ImplDX11_Init(Renderer::GetDevice(), Renderer::GetDeviceContext());
 
+	Fade::Init();
 	ChangeScene<TitleScene>();
 }
 
@@ -70,10 +72,12 @@ void Manager::Uninit()
 
 	ShaderManager::Unload();
 	TextureManager::Unload();
-
+	
+	Fade::Uninit();
 	Renderer::Uninit();
 	Input::Uninit();
 	Audio::UninitMaster();
+
 }
 
 void Manager::Update()
@@ -120,6 +124,8 @@ void Manager::Update()
 	// ゲームオブジェクトの削除　【ラムダ式】
 	m_GameObjects.remove_if([](GameObject *object)
 							{ return object->Destroy(); });
+
+	Fade::Update();
 
 	// シーンの切り替え
 	if (m_NextScene != nullptr)
@@ -194,6 +200,8 @@ void Manager::Draw()
 			}
 		}
 	}
+
+	Fade::Draw();	
 
 	// デバッグ表示
 	ImGui::Render();

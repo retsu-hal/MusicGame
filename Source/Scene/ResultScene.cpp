@@ -9,6 +9,7 @@
 #include "ResultAchievement.h"
 #include "ResultJudgePanel.h"
 #include "Audio.h"
+#include "Fade.h"
 //==============================================================================
 //マクロ宣言
 //==============================================================================
@@ -127,7 +128,10 @@ void ResultScene::Update()
 	float t = std::min(m_FadeTime / FADE_TIME, 1.0f);	// 0 → 1 に進む割合
 	if (m_IsLeaving)
 	{
-		m_Fade->SetAlpha(t);			// 出ていくとき：だんだん黒く
+		if (!Fade::IsActive())		// 六角形で出ていくときは、黒くしない
+		{
+			m_Fade->SetAlpha(t);
+		}
 	}
 	else
 	{
@@ -207,12 +211,13 @@ void ResultScene::Decide()
 	switch (m_Select)
 	{
 		case MENU_RETRY:
-			//GameSession::chartPath は選曲画面で入れたままなので、そのままゲームへ行けば同じ譜面になる
-			Manager::ChangeScene<GameScene>(FADE_TIME);
+			Fade::Start();
+			Manager::ChangeScene<GameScene>(Fade::COVER_TIME);
 			break;
 
 		case MENU_SELECT:
-			Manager::ChangeScene<SelectScene>(FADE_TIME);
+			Fade::Start();
+			Manager::ChangeScene<SelectScene>(Fade::COVER_TIME);
 			break;
 	}
 

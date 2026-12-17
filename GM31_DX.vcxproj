@@ -162,6 +162,7 @@
   <ItemGroup>
     <ClCompile Include="Source\Animation\TimeLine.cpp" />
     <ClCompile Include="Source\Core\TextureManager.cpp" />
+    <ClCompile Include="Source\Object\Common\Fade.cpp" />
     <ClCompile Include="Source\Object\GameObj\NoteObj\NoteManager.cpp" />
     <ClCompile Include="Source\Object\ResultObj\ResultAchievement.cpp" />
     <ClCompile Include="Source\Object\ResultObj\ResultJudgePanel.cpp" />
@@ -201,6 +202,7 @@
     <ClCompile Include="Source\Object\GameObj\Score.cpp" />
     <ClCompile Include="Source\Rhythm\SongList.cpp" />
     <ClCompile Include="Source\Scene\GameScene.cpp" />
+    <ClCompile Include="Source\Scene\LoadScene.cpp" />
     <ClCompile Include="Source\Scene\ResultScene.cpp" />
     <ClCompile Include="Source\Scene\SelectScene.cpp" />
     <ClCompile Include="Source\Scene\SettingsScene.cpp" />
@@ -220,6 +222,7 @@
     <ClInclude Include="Source\Animation\Spring.h" />
     <ClInclude Include="Source\Animation\TimeLine.h" />
     <ClInclude Include="Source\Core\TextureManager.h" />
+    <ClInclude Include="Source\Object\Common\Fade.h" />
     <ClInclude Include="Source\Object\GameObj\NoteObj\NoteManager.h" />
     <ClInclude Include="Source\Object\ResultObj\ResultAchievement.h" />
     <ClInclude Include="Source\Object\ResultObj\ResultJudgePanel.h" />
@@ -247,6 +250,7 @@
     <ClInclude Include="Source\Object\GameObj\SongPanel.h" />
     <ClInclude Include="Source\Object\GameObj\NoteObj\TapNote.h" />
     <ClInclude Include="Source\Object\Common\Polygon2D.h" />
+    <ClInclude Include="Source\Object\Common\NumberAtlas.h" />
     <ClInclude Include="Source\Object\GameObj\NoteObj\WheelNote.h" />
     <ClInclude Include="Source\Rhythm\Chart.h" />
     <ClInclude Include="Source\Rhythm\Judge.h" />
@@ -259,6 +263,7 @@
     <ClInclude Include="Source\Core\Manager.h" />
     <ClInclude Include="Source\Core\Profiler.h" />
     <ClInclude Include="Source\Core\Renderer.h" />
+    <ClInclude Include="Source\Scene\LoadScene.h" />
     <ClInclude Include="Source\Scene\Scene.h" />
     <ClInclude Include="Source\Core\ShaderManager.h" />
     <ClInclude Include="Source\Core\Vector3.h" />
@@ -288,6 +293,20 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </FxCompile>
+    <FxCompile Include="shader\HexCoverPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">shader\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
     <FxCompile Include="shader\LaneLinePS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
@@ -303,6 +322,20 @@
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">shader\%(Filename).cso</ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="shader\LaneFloorPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">shader\%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">shader\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="shader\LoadRingPS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>

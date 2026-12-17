@@ -25,6 +25,7 @@
 #include "TitleRay.h"
 #include <algorithm>		
 #include "audio.h"
+#include "Fade.h"
 //==============================================================================
 //マクロ宣言
 //==============================================================================
@@ -266,9 +267,12 @@ void TitleScene::Update()
 	if (m_IsLeaving)
 	{
 		m_FadeTime += Manager::GetDeltaTime();
-		float t = std::min(m_FadeTime / FADE_TIME, 1.0f);	// 0 → 1
-		m_Fade->SetAlpha(t);								// 出ていくときは濃くする
-		return;		// 出ていく途中は操作を受け付けない
+		float t = std::min(m_FadeTime / FADE_TIME, 1.0f);
+		if (!Fade::IsActive())		// 六角形で出ていくときは、黒くしない
+		{
+			m_Fade->SetAlpha(t);
+		}
+		return;
 	}
 	m_Fade->SetAlpha(1.0f - m_TimeLine.GetRate("open"));	// 入ってきたときは薄くする
 
@@ -317,14 +321,16 @@ void TitleScene::Update()
 			switch (m_Select)
 			{
 				case MENU_START:
-					Manager::ChangeScene<SelectScene>(FADE_TIME);	// 黒くなりきってから切り替える
+					Fade::Start();
+					Manager::ChangeScene<SelectScene>(Fade::COVER_TIME);
 					m_IsLeaving = true;
-					m_FadeTime = 0.0f;							// フェードアウトを 0 秒から始める
+					m_FadeTime = 0.0f;	
 					break;
 
 				case MENU_SETTINGS:		
+					Fade::Start();
 					GameSession::settingsFromSelect = false;
-					Manager::ChangeScene<SettingsScene>(FADE_TIME);
+					Manager::ChangeScene<SettingsScene>(Fade::COVER_TIME);
 					m_IsLeaving = true;
 					m_FadeTime = 0.0f;
 					break;									

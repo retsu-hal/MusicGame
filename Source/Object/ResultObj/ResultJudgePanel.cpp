@@ -15,6 +15,7 @@
 #include "Input.h"
 #include "ResultJudgePanel.h"
 #include "Polygon2D.h"
+#include "NumberAtlas.h"	// AtlasCell(数字アトラスのマスの番号)
 #include "GameSession.h"
 #include "Audio.h"
 #include <cstring>
@@ -72,15 +73,6 @@ static const XMFLOAT4 COLOR_BAR    = { 0.486f, 0.424f, 1.0f,   1.0f };	// #7C6CF
 //==============================================================================
 //プロトタイプ宣言
 //==============================================================================
-static int AtlasCell(char c)
-{
-	if (c >= '0' && c <= '9') return c - '0';	// '0'〜'9' → 0〜9
-	if (c == '.') return 10;
-	if (c == '%') return 11;
-	if (c == '+') return 13;
-	if (c == '-') return 14;
-	return 15;									// ':'
-}
 //==============================================================================
 //初期化
 //==============================================================================

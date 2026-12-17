@@ -11,6 +11,8 @@ IXAudio2*				Audio::m_Xaudio = NULL;
 IXAudio2MasteringVoice*	Audio::m_MasteringVoice = NULL;
 IXAudio2SubmixVoice* Audio::m_MusicSubmix = NULL;
 IXAudio2SubmixVoice* Audio::m_SeSubmix = NULL;		
+std::unordered_map<std::string, Audio::WaveData> Audio::m_Cache;
+std::mutex Audio::m_CacheMutex;
 
 
 void Audio::InitMaster()
@@ -35,6 +37,7 @@ void Audio::InitMaster()
 
 void Audio::UninitMaster()
 {
+	ClearCache();	// 使われずに残った先読みを捨てる
 	m_MusicSubmix->DestroyVoice();		
 	m_SeSubmix->DestroyVoice();			
 	m_MasteringVoice->DestroyVoice();
@@ -53,71 +56,124 @@ void Audio::ApplyVolume()
 
 
 
-void Audio::Load(const char *FileName, TYPE type)
+//==============================================================================
+//WAV ファイルを読む(メンバー変数をさわらないので、どのスレッドから呼んでもいい)
+//==============================================================================
+bool Audio::ReadWave(const char* FileName, WaveData* out)
 {
-	// サウンドデータ読込
-	WAVEFORMATEX wfx = { 0 };
+	MMIOINFO mmioinfo = { 0 };
+	MMCKINFO riffchunkinfo = { 0 };
+	MMCKINFO datachunkinfo = { 0 };
+	MMCKINFO mmckinfo = { 0 };
 
-
+	HMMIO hmmio = mmioOpen((LPSTR)FileName, &mmioinfo, MMIO_READ);
+	if (!hmmio)
 	{
-		HMMIO hmmio = NULL;
-		MMIOINFO mmioinfo = { 0 };
-		MMCKINFO riffchunkinfo = { 0 };
-		MMCKINFO datachunkinfo = { 0 };
-		MMCKINFO mmckinfo = { 0 };
-		UINT32 buflen;
-		LONG readlen;
-
-
-		hmmio = mmioOpen((LPSTR)FileName, &mmioinfo, MMIO_READ);
-		if (!hmmio)
-		{
-			OutputDebugStringA("[音声読み込み失敗] ");
-			OutputDebugStringA(FileName);
-			OutputDebugStringA("\n");
-		}
-		assert(hmmio);
-
-		riffchunkinfo.fccType = mmioFOURCC('W', 'A', 'V', 'E');
-		mmioDescend(hmmio, &riffchunkinfo, NULL, MMIO_FINDRIFF);
-
-		mmckinfo.ckid = mmioFOURCC('f', 'm', 't', ' ');
-		mmioDescend(hmmio, &mmckinfo, &riffchunkinfo, MMIO_FINDCHUNK);
-
-		if (mmckinfo.cksize >= sizeof(WAVEFORMATEX))
-		{
-			mmioRead(hmmio, (HPSTR)&wfx, sizeof(wfx));
-		}
-		else
-		{
-			PCMWAVEFORMAT pcmwf = { 0 };
-			mmioRead(hmmio, (HPSTR)&pcmwf, sizeof(pcmwf));
-			memset(&wfx, 0x00, sizeof(wfx));
-			memcpy(&wfx, &pcmwf, sizeof(pcmwf));
-			wfx.cbSize = 0;
-		}
-		mmioAscend(hmmio, &mmckinfo, 0);
-
-		datachunkinfo.ckid = mmioFOURCC('d', 'a', 't', 'a');
-		mmioDescend(hmmio, &datachunkinfo, &riffchunkinfo, MMIO_FINDCHUNK);
-
-
-
-		buflen = datachunkinfo.cksize;
-		m_SoundData = new unsigned char[buflen];
-		readlen = mmioRead(hmmio, (HPSTR)m_SoundData, buflen);
-
-
-		m_Length = readlen;
-		m_PlayLength = readlen / wfx.nBlockAlign;
-
-
-		mmioClose(hmmio, 0);
-		m_SampleRate = wfx.nSamplesPerSec;
-
-		m_Channels = wfx.nChannels;
-		m_BitsPerSample = wfx.wBitsPerSample;
+		OutputDebugStringA("[音声読み込み失敗] ");
+		OutputDebugStringA(FileName);
+		OutputDebugStringA("\n");
+		return false;
 	}
+
+	riffchunkinfo.fccType = mmioFOURCC('W', 'A', 'V', 'E');
+	mmioDescend(hmmio, &riffchunkinfo, NULL, MMIO_FINDRIFF);
+
+	mmckinfo.ckid = mmioFOURCC('f', 'm', 't', ' ');
+	mmioDescend(hmmio, &mmckinfo, &riffchunkinfo, MMIO_FINDCHUNK);
+
+	if (mmckinfo.cksize >= sizeof(WAVEFORMATEX))
+	{
+		mmioRead(hmmio, (HPSTR)&out->wfx, sizeof(out->wfx));
+	}
+	else
+	{
+		PCMWAVEFORMAT pcmwf = { 0 };
+		mmioRead(hmmio, (HPSTR)&pcmwf, sizeof(pcmwf));
+		memset(&out->wfx, 0x00, sizeof(out->wfx));
+		memcpy(&out->wfx, &pcmwf, sizeof(pcmwf));
+		out->wfx.cbSize = 0;
+	}
+	mmioAscend(hmmio, &mmckinfo, 0);
+
+	datachunkinfo.ckid = mmioFOURCC('d', 'a', 't', 'a');
+	mmioDescend(hmmio, &datachunkinfo, &riffchunkinfo, MMIO_FINDCHUNK);
+
+	UINT32 buflen = datachunkinfo.cksize;
+	out->data = new unsigned char[buflen];
+	out->length = mmioRead(hmmio, (HPSTR)out->data, buflen);
+
+	mmioClose(hmmio, 0);
+	return true;
+}
+
+//==============================================================================
+//先読みしてキャッシュに入れる(ロード画面のワーカーから呼ぶ)
+//==============================================================================
+void Audio::Preload(const char* FileName)
+{
+	//重いファイル読みは、鍵をかけずにやる(その間もメインスレッドは止まらない)
+	WaveData wave;
+	if (!ReadWave(FileName, &wave))
+	{
+		return;
+	}
+
+	//キャッシュに入れるところだけ鍵をかける
+	std::lock_guard<std::mutex> lock(m_CacheMutex);
+	if (m_Cache.find(FileName) != m_Cache.end())
+	{
+		delete[] wave.data;		// もう入っていたら、今読んだ方は捨てる
+		return;
+	}
+	m_Cache[FileName] = wave;
+}
+
+//==============================================================================
+//使われなかった先読みを捨てる
+//==============================================================================
+void Audio::ClearCache()
+{
+	std::lock_guard<std::mutex> lock(m_CacheMutex);
+	for (auto& pair : m_Cache)
+	{
+		delete[] pair.second.data;
+	}
+	m_Cache.clear();
+}
+
+//==============================================================================
+//読み込み(先読みしてあればそれを受け取る。無ければファイルから読む)
+//==============================================================================
+void Audio::Load(const char* FileName, TYPE type)
+{
+	WaveData wave;
+	bool found = false;
+
+	//キャッシュにあれば受け取る(データの持ち主がこの Audio に移るので、キャッシュからは消す)
+	{
+		std::lock_guard<std::mutex> lock(m_CacheMutex);
+		auto it = m_Cache.find(FileName);
+		if (it != m_Cache.end())
+		{
+			wave = it->second;
+			m_Cache.erase(it);
+			found = true;
+		}
+	}
+
+	//無ければ今までどおりファイルから読む
+	if (!found)
+	{
+		bool ok = ReadWave(FileName, &wave);
+		assert(ok);
+	}
+
+	m_SoundData = wave.data;
+	m_Length = wave.length;
+	m_PlayLength = wave.length / wave.wfx.nBlockAlign;
+	m_SampleRate = wave.wfx.nSamplesPerSec;
+	m_Channels = wave.wfx.nChannels;
+	m_BitsPerSample = wave.wfx.wBitsPerSample;
 
 	// 曲は曲用、効果音は効果音用のサブミックスに流す
 	IXAudio2SubmixVoice* output = m_SeSubmix;
@@ -127,7 +183,7 @@ void Audio::Load(const char *FileName, TYPE type)
 	XAUDIO2_VOICE_SENDS     sendList = { 1, &send };
 
 	// サウンドソース生成
-	m_Xaudio->CreateSourceVoice(&m_SourceVoice, &wfx, 0, XAUDIO2_DEFAULT_FREQ_RATIO, NULL, &sendList);
+	m_Xaudio->CreateSourceVoice(&m_SourceVoice, &wave.wfx, 0, XAUDIO2_DEFAULT_FREQ_RATIO, NULL, &sendList);
 	assert(m_SourceVoice);
 }
 

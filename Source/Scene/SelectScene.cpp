@@ -14,10 +14,11 @@
 #include "Manager.h"
 #include "Input.h"
 #include "Polygon2D.h"
+#include "NumberAtlas.h"	// AtlasCell(数字アトラスのマスの番号)
 #include "audio.h"
 #include "GameSession.h"
 #include "SelectScene.h"
-#include "GameScene.h"
+#include "LoadScene.h"
 #include "SongList.h"
 #include "SettingsScene.h"
 #include "Chart.h"
@@ -92,17 +93,6 @@ static const XMFLOAT4 COLOR_SELECTED = { 0.949f, 0.941f, 0.980f, 1.0f };	// #F2F
 static const XMFLOAT4 COLOR_NORMAL = { 0.541f, 0.525f, 0.659f, 1.0f };	// #8A86A8 選択していない
 static const XMFLOAT4 COLOR_ACCENT = { 0.435f, 0.890f, 1.0f,   1.0f };	// #6FE3FF 強調(水色)
 static const XMFLOAT4 COLOR_CURSOR = { 0.486f, 0.424f, 1.0f,   0.25f };	// 帯のうす紫(半透明)
-
-//数字アトラスのマスの番号(左上から 0,1,2 … 右下が 15)
-static int AtlasCell(char c)
-{
-	if (c >= '0' && c <= '9') return c - '0';	// '0'〜'9' → 0〜9
-	if (c == '.') return 10;
-	if (c == '%') return 11;
-	if (c == '+') return 13;
-	if (c == '-') return 14;
-	return 15;									// ':'
-}
 
 //==============================================================================
 //初期化処理
@@ -507,7 +497,7 @@ void SelectScene::StartGame()
 	GameSession::tutorial = IsTutorial();
 
 	m_DecideSE->Play();
-	Manager::ChangeScene<GameScene>(FADE_TIME);
+	Manager::ChangeScene<LoadScene>();
 	m_IsLeaving = true;
 	m_FadeTime = 0.0f;
 }

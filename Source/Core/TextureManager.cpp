@@ -16,12 +16,15 @@
 #include "Renderer.h"
 
 std::unordered_map<std::wstring, ID3D11ShaderResourceView*> TextureManager::m_Pool;
+std::mutex TextureManager::m_Mutex;
 
 //==============================================================================
 //テクスチャの読み込み
 //==============================================================================
 ID3D11ShaderResourceView* TextureManager::Load(const wchar_t* filename)
 {
+	std::lock_guard<std::mutex> lock(m_Mutex);	// この関数を抜けるまで鍵をかける
+
 	auto it = m_Pool.find(filename);	//読み込み済みか検索
 	if (it != m_Pool.end()) return it->second;	//読み込み済みならそれを返す
 	
@@ -49,6 +52,8 @@ ID3D11ShaderResourceView* TextureManager::Load(const wchar_t* filename)
 //==============================================================================
 void TextureManager::Unload()
 {
+	std::lock_guard<std::mutex> lock(m_Mutex);	// この関数を抜けるまで鍵をかける
+
 	for (auto& pair : m_Pool)
 	{
 		if (pair.second) pair.second->Release();

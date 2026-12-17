@@ -219,6 +219,12 @@
     <ClCompile Include="Source\Object\TitleObj\TitleRay.cpp">
       <Filter>Object\TitleObj</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Scene\LoadScene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Object\Common\Fade.cpp">
+      <Filter>Object\Common</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Rhythm\GameSession.h">
@@ -246,9 +252,6 @@
       <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Source\Core\Renderer.h">
-      <Filter>Core</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Scene\Scene.h">
       <Filter>Core</Filter>
     </ClInclude>
     <ClInclude Include="Source\Core\ShaderManager.h">
@@ -318,6 +321,9 @@
       <Filter>Object\Common</Filter>
     </ClInclude>
     <ClInclude Include="Source\Object\Common\Polygon2D.h">
+      <Filter>Object\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Common\NumberAtlas.h">
       <Filter>Object\Common</Filter>
     </ClInclude>
     <ClInclude Include="Source\Object\Common\ExitDialog.h">
@@ -413,6 +419,15 @@
     <ClInclude Include="Source\Object\TitleObj\TitleRay.h">
       <Filter>Object\TitleObj</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Scene\LoadScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Scene\Scene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Object\Common\Fade.h">
+      <Filter>Object\Common</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shader\common.hlsl">
@@ -446,6 +461,12 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="shader\TitleSparkPS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="shader\LoadRingPS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="shader\HexCoverPS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>
